@@ -137,7 +137,7 @@ def process_base(p: processing.StableDiffusionProcessing):
     jobid = shared.state.begin('Base')
     txt2img = is_txt2img()
     use_refiner_start = is_refiner_enabled(p) and (not p.is_hr_pass)
-    use_denoise_start = not txt2img and p.refiner_start > 0 and p.refiner_start < 1
+    use_denoise_start = not txt2img and p.refiner_start > 0 and p.refiner_start < 1 and 'detailer' not in p.ops
 
     shared.sd_model = update_pipeline(shared.sd_model, p)
     update_sampler(p, shared.sd_model)
