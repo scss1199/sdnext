@@ -20,6 +20,28 @@ SD.Next is a powerful, open-source WebUI app for AI image and video generation, 
 </div>
 </br>
 
+## About this branch: `a770-python`
+
+This is an experimental fork of [vladmandic/sdnext](https://github.com/vladmandic/sdnext), based on upstream commit `0eb4a98e0`. It is not an official SD.Next release; please do not report problems with this branch upstream.
+
+All code stays in Python. Only two files differ from upstream (plus this section):
+
+- `modules/postprocess/esrgan_model.py`: ESRGAN upscales the whole image in one pass when the output is at most 4 MP, instead of recomputing overlapping tiles. The upscaler model is reloaded every 32 uses.
+- `modules/api/server.py`: the progress API skips decoding the live preview when the client sets `skip_current_image`.
+
+Measured on **one machine only**, so treat it as a data point, not a benchmark: Arc A770 16 GB (driver 32.0.101.8247), Core i9-14900K, Windows 11, Python 3.12, PyTorch 2.11.0+xpu, SDXL-type checkpoint, model already loaded, queue time excluded.
+The whole-image ESRGAN change took one workload from about 49.1 s to 44.0 s per image. That was measured on the Rust variant; this Python branch has not been benchmarked separately.
+
+Install it the same way as upstream, but clone this branch:
+
+```bat
+git clone -b a770-python https://github.com/scss1199/sdnext
+cd sdnext
+webui.bat --use-ipex
+```
+
+The main line of this fork is the Rust variant, branch [`a770-rust`](https://github.com/scss1199/sdnext/tree/a770-rust).
+
 ## Table of contents
 
 - [Documentation](https://vladmandic.github.io/sdnext-docs/)
