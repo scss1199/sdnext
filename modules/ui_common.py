@@ -7,8 +7,14 @@ import platform
 import subprocess
 from weakref import WeakSet
 import gradio as gr
-from modules import paths, call_queue, shared, errors, ui_sections, ui_symbols, ui_components, generation_parameters_copypaste, images, scripts_manager, script_callbacks, infotext, processing
-from modules.logger import log
+from modules import shared, ui_sections, generation_parameters_copypaste, images, script_callbacks, processing
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs import ui_components # Rust port; modules/ui_components.py removed
+from sdnext_rs import call_queue # Rust port; modules/call_queue.py removed
+from sdnext_rs import infotext # Rust port; modules/infotext.py removed
+from sdnext_rs import ui_symbols # Rust port; modules/ui_symbols.py removed
+from sdnext_rs import paths, errors # Rust port; modules/paths.py, modules/errors.py removed
+from sdnext_rs.logger import log
 
 
 folder_symbol = ui_symbols.folder

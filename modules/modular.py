@@ -1,7 +1,7 @@
 import time
 import diffusers
 from modules import shared
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 modular_map= {

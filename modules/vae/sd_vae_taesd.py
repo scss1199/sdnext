@@ -9,8 +9,9 @@ import time
 import threading
 from PIL import Image
 import torch
-from modules import devices, paths, shared
-from modules.logger import log
+from modules import devices, shared
+from sdnext_rs import paths # Rust port; modules/paths.py removed
+from sdnext_rs.logger import log
 
 
 debug = os.environ.get('SD_PREVIEW_DEBUG', None) is not None

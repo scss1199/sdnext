@@ -16,7 +16,7 @@ from typing import Any
 import torch
 from diffusers.models.modeling_outputs import Transformer2DModelOutput
 from diffusers.utils import USE_PEFT_BACKEND, scale_lora_layers, unscale_lora_layers
-from . import ras_manager
+from sdnext_rs import ras_manager # Rust port; modules/ras/ras_manager.py removed
 
 
 def ras_forward(

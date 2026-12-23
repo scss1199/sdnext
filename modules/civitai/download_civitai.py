@@ -8,8 +8,9 @@ from dataclasses import dataclass, field
 from datetime import datetime
 import rich.progress as p
 from installer import log
-from modules import shared, paths
-from modules.logger import console
+from modules import shared
+from sdnext_rs import paths # Rust port; modules/paths.py removed
+from sdnext_rs.logger import console
 
 
 @dataclass
@@ -245,7 +246,7 @@ class DownloadManager:
         if item.expected_hash:
             item.status = "verifying"
             try:
-                from modules import hashes
+                import sdnext_rs as hashes
                 computed = hashes.calculate_sha256(temp_file, quiet=True)
                 if computed.upper() != item.expected_hash.upper():
                     discard = getattr(shared.opts, 'civitai_discard_hash_mismatch', True)
@@ -280,7 +281,7 @@ class DownloadManager:
         # Write verified hash to cache so check-local finds it immediately
         if item.expected_hash:
             try:
-                from modules import hashes
+                import sdnext_rs as hashes
                 model_type_map = {'Checkpoint': 'checkpoint', 'LORA': 'lora', 'TextualInversion': 'embedding', 'VAE': 'vae'}
                 prefix = model_type_map.get(item.model_type, item.model_type.lower())
                 name = os.path.splitext(item.filename)[0]
@@ -322,7 +323,7 @@ class DownloadManager:
         if not item.version_id:
             return
         try:
-            from modules.civitai.client_civitai import client
+            from sdnext_rs.client_civitai import client
             version = client.get_version(item.version_id)
             if version and version.images:
                 for img in version.images:
@@ -353,12 +354,12 @@ def download_civit_meta(model_path: str, model_id):
     if r.status_code == 200:
         try:
             data = r.json()
-            from modules.json_helpers import writefile
+            from sdnext_rs import writefile
             writefile(data, filename=fn, mode='w', silent=True)
             log.info(f'CivitAI download: id={model_id} url={url} file="{fn}"')
             return r.status_code, len(data), ''
         except Exception as e:
-            from modules import errors
+            from sdnext_rs import errors # Rust port; modules/errors.py removed
             errors.display(e, 'civitai meta')
             log.error(f'CivitAI meta: id={model_id} url={url} file="{fn}" {e}')
             return r.status_code, '', str(e)
@@ -391,7 +392,7 @@ def download_civit_preview(model_path: str, preview_url: str):
             os.remove(preview_file)
             return 400, '', 'removed invalid download'
         if is_video:
-            from modules.civitai.video_helper import save_video_frame
+            from sdnext_rs.civitai_video_helper import save_video_frame
             save_video_frame(preview_file)
         else:
             from PIL import Image

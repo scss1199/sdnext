@@ -1,6 +1,7 @@
 import gradio as gr
-from modules import scripts_manager, processing, shared, sd_models, devices
-from modules.logger import log
+from modules import processing, shared, sd_models, devices
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs.logger import log
 from installer import install
 
 

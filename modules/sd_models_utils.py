@@ -7,8 +7,9 @@ from rich import progress # pylint: disable=redefined-builtin
 import torch
 import safetensors.torch
 
-from modules import paths, shared, errors
-from modules.logger import log, console
+from modules import shared
+from sdnext_rs import paths, errors # Rust port; modules/paths.py, modules/errors.py removed
+from sdnext_rs.logger import log, console
 from modules.sd_checkpoint import CheckpointInfo # pylint: disable=unused-import
 
 

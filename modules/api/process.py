@@ -3,7 +3,8 @@ from pydantic import BaseModel, Field # pylint: disable=no-name-in-module
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import HTTPException
 from modules.api.helpers import decode_base64_to_image, encode_pil_to_base64
-from modules import errors, shared, postprocessing
+from modules import shared, postprocessing
+from sdnext_rs import errors # Rust port; modules/errors.py removed
 from modules.api import models, helpers
 
 
@@ -144,7 +145,7 @@ class APIProcess:
         seed = processing_helpers.get_fixed_seed(seed)
         prompt = ''
         if req.type in ('text', 'image'):
-            from modules.scripts_manager import scripts_txt2img
+            from sdnext_rs.scripts_manager import scripts_txt2img
             default_model = 'google/gemma-3-4b-it' if req.type == 'image' else 'google/gemma-3-1b-it'
             model = default_model if req.model is None or len(req.model) < 4 else req.model
             instance = [s for s in scripts_txt2img.scripts if 'prompt_enhance.py' in s.filename][0]

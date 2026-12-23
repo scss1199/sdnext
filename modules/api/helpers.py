@@ -5,7 +5,7 @@ import piexif
 import piexif.helper
 from fastapi.exceptions import HTTPException
 from modules import shared, sd_samplers
-from modules.logger import log
+from sdnext_rs.logger import log
 
 _upload_store_getter = None
 

@@ -1,7 +1,8 @@
 import transformers
 import diffusers
-from modules import shared, sd_models, sd_hijack_te, devices, model_quant
-from modules.logger import log
+from modules import shared, sd_models, devices, model_quant
+from sdnext_rs import sd_hijack_te # Rust port; modules/sd_hijack_te.py removed
+from sdnext_rs.logger import log
 from pipelines import generic
 
 

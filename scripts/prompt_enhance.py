@@ -9,10 +9,14 @@ import torch
 import transformers
 import gradio as gr
 from PIL import Image
-from modules import scripts_manager, shared, devices, errors, processing, sd_models, sd_modules, timer, ui_symbols
+from modules import shared, devices, processing, sd_models, sd_modules
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs import ui_symbols # Rust port; modules/ui_symbols.py removed
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs import timer # Rust port; modules/timer.py removed
 from modules import ui_control_helpers
 from modules.sd_offload_aux import register_aux, deregister_aux, move_aux_to_gpu, offload_aux
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 debug_enabled = os.environ.get('SD_LLM_DEBUG', None) is not None

@@ -1,6 +1,7 @@
 import os
-from modules import shared, devices, files_cache, sd_models, model_quant
-from modules.logger import log
+from modules import shared, devices, sd_models, model_quant
+import sdnext_rs as files_cache # Rust port; modules/files_cache.py removed
+from sdnext_rs.logger import log
 
 
 unet_dict = {}
@@ -89,7 +90,7 @@ def load_unet(model, repo_id: str | None = None):
     except Exception as e:
         log.error(f'Failed to load UNet model: {e}')
         if debug:
-            from modules import errors
+            from sdnext_rs import errors # Rust port; modules/errors.py removed
             errors.display(e, 'UNet load:')
         return
     devices.torch_gc()

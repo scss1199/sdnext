@@ -1,10 +1,13 @@
 import os
 import time
 import concurrent
-from modules import shared, errors, sd_models, sd_models_compile, files_cache
-from modules.logger import log
-from modules.lora import network, lora_overrides, lora_convert, lora_diffusers
-from modules.lora import lora_common as l
+from modules import shared, sd_models, sd_models_compile
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+import sdnext_rs as files_cache # Rust port; modules/files_cache.py removed
+from sdnext_rs.logger import log
+from modules.lora import network, lora_convert, lora_diffusers
+from sdnext_rs import lora_overrides # Rust port; modules/lora.lora_overrides.py removed
+from sdnext_rs import lora_common as l
 
 
 lora_cache = {}

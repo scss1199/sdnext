@@ -6,9 +6,12 @@ import time
 import json
 import collections
 from PIL import Image
-from modules import shared, paths, modelloader, hashes
-from modules.logger import log
-from modules.json_helpers import writefile
+from modules import shared, modelloader
+from sdnext_rs import paths # Rust port; modules/paths.py removed
+import sdnext_rs as hashes
+from sdnext_rs import read_metadata_from_safetensors # Rust: safetensors header/metadata parse + scrub
+from sdnext_rs.logger import log
+from sdnext_rs import writefile
 
 
 checkpoints_list = {}
@@ -352,76 +355,6 @@ def extract_thumbnail(filename, data):
         thumbnail = thumbnail.save(f"{fn}.thumb.jpg", quality=50)
     except Exception as e:
         log.error(f"Error extracting thumbnail: {filename} {e}")
-
-
-def read_metadata_from_safetensors(filename):
-    global sd_metadata # pylint: disable=global-statement
-    if sd_metadata is None:
-        sd_metadata = shared.readfile(sd_metadata_file, lock=True, as_type="dict") if os.path.isfile(sd_metadata_file) else {}
-    res = sd_metadata.get(filename, None)
-    if res is not None:
-        return res
-    if not filename.endswith(".safetensors"):
-        return {}
-    if shared.cmd_opts.no_metadata:
-        return {}
-    res = {}
-    # try:
-    t0 = time.time()
-    try:
-        with open(filename, mode="rb") as file:
-            metadata_len = file.read(8)
-            metadata_len = int.from_bytes(metadata_len, "little")
-            json_start = file.read(2)
-            if metadata_len <= 2 or json_start not in (b'{"', b"{'"):
-                log.error(f'Model metadata invalid: file="{filename}" len={metadata_len} start={json_start}')
-                return res
-            json_data = json_start + file.read(metadata_len-2)
-            json_obj = json.loads(json_data)
-            for k, v in json_obj.get("__metadata__", {}).items():
-                if k == 'modelspec.thumbnail' and v.startswith("data:"):
-                    extract_thumbnail(filename, v)
-                if v.startswith("data:"):
-                    v = 'data'
-                if k == 'format' and v == 'pt':
-                    continue
-                large = True if len(v) > 2048 else False
-                if large and k in ['ss_datasets', 'workflow', 'prompt', 'ss_bucket_info', 'sd_metadata_file']:
-                    continue
-                if v[0:1] == '{':
-                    try:
-                        v = json.loads(v)
-                        if large and k == 'ss_tag_frequency':
-                            v = { i: len(j) for i, j in v.items() }
-                        if large and k == 'sd_merge_models':
-                            scrub_dict(v, ['sd_merge_recipe'])
-                    except Exception:
-                        pass
-                res[k] = v
-    except Exception as e:
-        log.error(f'Model metadata: file="{filename}" {e}')
-        from modules import errors
-        errors.display(e, 'Model metadata')
-    sd_metadata[filename] = res
-    global sd_metadata_pending # pylint: disable=global-statement
-    sd_metadata_pending += 1
-    t1 = time.time()
-    global sd_metadata_timer # pylint: disable=global-statement
-    sd_metadata_timer += (t1 - t0)
-    return res
-
-
-def scrub_dict(dict_obj, keys):
-    for key in list(dict_obj.keys()):
-        if not isinstance(dict_obj, dict):
-            continue
-        if key in keys:
-            dict_obj.pop(key, None)
-        elif isinstance(dict_obj[key], dict):
-            scrub_dict(dict_obj[key], keys)
-        elif isinstance(dict_obj[key], list):
-            for item in dict_obj[key]:
-                scrub_dict(item, keys)
 
 
 def write_metadata():

@@ -4,10 +4,11 @@ from typing import Union
 import threading
 from diffusers import StableDiffusionPipeline, StableDiffusionXLPipeline
 from modules.shared import log, opts, listdir
-from modules import errors, sd_models
+from modules import sd_models
+from sdnext_rs import errors # Rust port; modules/errors.py removed
 from modules.control.units.xs_model import ControlNetXSModel
 from modules.control.units.xs_pipe import StableDiffusionControlNetXSPipeline, StableDiffusionXLControlNetXSPipeline
-from modules.control.units import detect
+from sdnext_rs import control_detect as detect
 
 
 what = 'ControlNet-XS'

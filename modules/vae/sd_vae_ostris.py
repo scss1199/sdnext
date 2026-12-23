@@ -4,7 +4,7 @@ import diffusers
 from huggingface_hub import hf_hub_download
 from safetensors.torch import load_file
 from modules import shared, devices
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 decoder_id = "ostris/vae-kl-f8-d16"

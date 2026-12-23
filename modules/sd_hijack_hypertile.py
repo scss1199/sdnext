@@ -10,7 +10,7 @@ import math
 import torch
 import torch.nn as nn
 from einops import rearrange
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 def get_opt(p, key):

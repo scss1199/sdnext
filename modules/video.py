@@ -2,8 +2,9 @@ import os
 import threading
 import numpy as np
 from PIL import Image
-from modules import shared, errors
-from modules.logger import log
+from modules import shared
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 from modules.image.namegen import FilenameGenerator # pylint: disable=unused-import
 
 

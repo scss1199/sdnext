@@ -7,7 +7,7 @@ import shutil
 import zipfile
 import urllib.request
 from installer import args
-from modules.logger import log
+from sdnext_rs.logger import log
 from modules import rocm
 
 

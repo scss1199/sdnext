@@ -1,8 +1,9 @@
 import re
 import inspect
 from collections import defaultdict
-from modules import errors, shared
-from modules.logger import log
+from modules import shared
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 
 
 extra_network_registry = {}
@@ -17,10 +18,11 @@ def register_extra_network(extra_network):
 
 
 def register_default_extra_networks():
-    from modules.ui_extra_networks_styles import ExtraNetworkStyles
+    from sdnext_rs.ui_extra_networks_styles import ExtraNetworkStyles
     register_extra_network(ExtraNetworkStyles())
 
-    from modules.lora import lora_common, extra_networks_lora
+    from modules.lora import extra_networks_lora
+    from sdnext_rs import lora_common # Rust port; modules/lora.lora_common.py removed
     lora_common.extra_network_lora = extra_networks_lora.ExtraNetworkLora()
     register_extra_network(lora_common.extra_network_lora)
 

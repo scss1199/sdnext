@@ -19,7 +19,7 @@ import torch
 from diffusers.configuration_utils import register_to_config
 from diffusers.utils import BaseOutput, logging
 from diffusers.schedulers import FlowMatchEulerDiscreteScheduler
-from . import ras_manager
+from sdnext_rs import ras_manager # Rust port; modules/ras/ras_manager.py removed
 
 
 logger = logging.get_logger(__name__)  # pylint: disable=invalid-name

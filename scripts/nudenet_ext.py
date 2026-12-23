@@ -1,6 +1,8 @@
 import time
 import gradio as gr
-from modules import scripts, scripts_postprocessing, processing, images
+from modules import processing, images
+from sdnext_rs import scripts_postprocessing # Rust port; modules/scripts_postprocessing.py removed
+from sdnext_rs import scripts # Rust port; modules/scripts.py removed
 from  scripts.nudenet import nudenet # pylint: disable=no-name-in-module
 from  scripts.nudenet import langdetect # pylint: disable=no-name-in-module
 from  scripts.nudenet import imageguard # pylint: disable=no-name-in-module

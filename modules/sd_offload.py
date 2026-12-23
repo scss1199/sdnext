@@ -6,9 +6,10 @@ import inspect
 import torch
 import accelerate.hooks
 import accelerate.utils.modeling
-from modules.logger import log
-from modules import shared, devices, errors, model_quant, sd_models, sd_offload_aux
-from modules.timer import process as process_timer
+from sdnext_rs.logger import log
+from modules import shared, devices, model_quant, sd_models, sd_offload_aux
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.timer import process as process_timer
 
 
 debug = os.environ.get('SD_MOVE_DEBUG', None) is not None

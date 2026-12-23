@@ -7,8 +7,9 @@ import time
 import threading
 import numpy as np
 from PIL import Image
-from modules import shared, devices, errors
-from modules.logger import log, console
+from modules import shared, devices
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log, console
 
 
 # Debug logging - enable with SD_CAPTION_DEBUG environment variable

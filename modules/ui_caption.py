@@ -1,6 +1,6 @@
 import gradio as gr
 from modules import shared, ui_common, generation_parameters_copypaste
-from modules.logger import log
+from sdnext_rs.logger import log
 from modules.caption import openclip
 
 

@@ -14,7 +14,7 @@
 
 import torch
 
-from ...types import SamplingDirection
+from sdnext_rs.seedvr_types import SamplingDirection
 from ..base import SamplingTimesteps
 
 

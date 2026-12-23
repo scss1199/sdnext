@@ -2,8 +2,9 @@ import os
 import time
 import gradio as gr
 from PIL import Image
-from modules import shared, scripts_manager, masking, video # pylint: disable=ungrouped-imports
-from modules.logger import log
+from modules import shared, masking, video # pylint: disable=ungrouped-imports
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs.logger import log
 
 
 gr_height = None

@@ -2,7 +2,7 @@ import sys
 import torch
 import numpy as np
 from PIL import Image
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 def to_tensor(image: Image.Image | np.ndarray):

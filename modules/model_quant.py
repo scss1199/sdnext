@@ -5,7 +5,7 @@ import json
 import time
 import diffusers
 from installer import install
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 ao = None
@@ -347,7 +347,8 @@ def apply_layerwise(sd_model, quiet:bool=False):
 
 def sdnq_quantize_model(model, op=None, sd_model=None, do_gc: bool = True, weights_dtype: str | None = None, quantized_matmul_dtype: str | None = None, modules_to_not_convert: list | None = None, modules_dtype_dict: dict | None = None):
     global quant_last_model_name, quant_last_model_device # pylint: disable=global-statement
-    from modules import devices, shared, timer
+    from modules import devices, shared
+    from sdnext_rs import timer # Rust port; modules/timer.py removed
     from modules.sdnq import sdnq_post_load_quant
     from modules.sdnq.common import use_torch_compile as sdnq_use_torch_compile
 
@@ -474,7 +475,7 @@ def sdnq_quantize_weights(sd_model):
         log.info(f"Quantization: type=SDNQ time={t1-t0:.2f}")
     except Exception as e:
         log.warning(f"Quantization: type=SDNQ {e}")
-        from modules import errors
+        from sdnext_rs import errors # Rust port; modules/errors.py removed
         errors.display(e, 'Quantization')
     return sd_model
 

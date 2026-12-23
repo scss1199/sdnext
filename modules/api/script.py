@@ -1,8 +1,8 @@
 from fastapi.exceptions import HTTPException
 import gradio as gr
 from modules.api import models
-from modules.errors import log
-from modules import scripts_manager
+from sdnext_rs.errors import log
+from sdnext_rs import scripts_manager
 
 
 def script_name_to_index(name, scripts_list):

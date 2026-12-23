@@ -3,10 +3,10 @@ import time
 import hashlib
 import numpy as np
 from PIL import Image
-from modules.processing_class import StableDiffusionProcessingControl
+from sdnext_rs.processing_class import StableDiffusionProcessingControl
 from modules import shared, images, masking, sd_models
-from modules.logger import log
-from modules.timer import process as process_timer
+from sdnext_rs.logger import log
+from sdnext_rs.timer import process as process_timer
 from modules.control import util
 from modules.control import processors as control_processors
 

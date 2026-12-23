@@ -2,7 +2,8 @@ import os
 import time
 from PIL import Image
 from modules.upscaler import Upscaler, UpscalerData
-from modules import devices, paths
+from modules import devices
+from sdnext_rs import paths # Rust port; modules/paths.py removed
 from modules.shared import log
 
 

@@ -18,7 +18,7 @@ from hashlib import sha256
 
 import installer
 from modules import shared, devices, sd_models_utils
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 # Set default params

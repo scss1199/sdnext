@@ -55,7 +55,7 @@ class MemUsageMonitor:
         return self.data
 
     def summary(self):
-        from modules.memstats import ram_stats
+        from sdnext_rs.memstats import ram_stats
         gpu = ''
         cpu = ''
         gpu = ''

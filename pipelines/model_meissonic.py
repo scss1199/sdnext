@@ -1,7 +1,9 @@
 import transformers
 import diffusers
-from modules import shared, devices, sd_models, shared_items, sd_hijack_te
-from modules.logger import log
+from modules import shared, devices, sd_models
+from sdnext_rs import sd_hijack_te # Rust port; modules/sd_hijack_te.py removed
+from sdnext_rs import shared_items # Rust port; dangling import of deleted modules/*.py fixed
+from sdnext_rs.logger import log
 
 
 def load_meissonic(checkpoint_info, diffusers_load_config=None):

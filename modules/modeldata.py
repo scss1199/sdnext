@@ -5,8 +5,9 @@ import sys
 import threading
 from typing import TYPE_CHECKING
 
-from modules import errors, shared
-from modules.logger import log
+from modules import shared
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 
 if TYPE_CHECKING:
     from diffusers import DiffusionPipeline
@@ -234,7 +235,7 @@ class Shared(sys.modules[__name__].__class__):
     @property
     def console(self):
         try:
-            from modules.logger import get_console
+            from sdnext_rs.logger import get_console
             return get_console()
         except ImportError:
             return None

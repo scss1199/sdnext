@@ -1,6 +1,7 @@
 import gradio as gr
 from modules import shared
-from modules import ui_symbols, ui_components
+from sdnext_rs import ui_components
+from sdnext_rs import ui_symbols # Rust port; modules/ui_symbols.py removed
 
 
 guiders = ['Default', 'CFG', 'Zero', 'PAG', 'APG', 'SLG', 'SEG', 'TCFG', 'FDG']

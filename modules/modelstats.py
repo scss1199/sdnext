@@ -2,7 +2,7 @@ import os
 from datetime import datetime
 import torch
 from modules import shared, sd_models
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 def walk(folder: str):

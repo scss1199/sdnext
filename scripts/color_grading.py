@@ -1,4 +1,5 @@
-from modules import scripts_postprocessing, ui_sections, processing_grading
+from modules import ui_sections, processing_grading
+from sdnext_rs import scripts_postprocessing # Rust port; modules/scripts_postprocessing.py removed
 
 
 class ScriptPostprocessingColorGrading(scripts_postprocessing.ScriptPostprocessing):

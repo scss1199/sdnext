@@ -1,8 +1,11 @@
 import time
 import torch
 import rich.progress as rp
-from modules import shared, errors ,devices, sd_models, timer, memstats
-from modules.logger import log, console
+from modules import shared, devices, sd_models
+from sdnext_rs import memstats # Rust port; modules/memstats.py removed
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs import timer # Rust port; modules/timer.py removed
+from sdnext_rs.logger import log, console
 from modules.framepack import framepack_vae # pylint: disable=wrong-import-order
 from modules.framepack import framepack_hijack # pylint: disable=wrong-import-order
 from modules.video_models.video_save import save_video # pylint: disable=wrong-import-order

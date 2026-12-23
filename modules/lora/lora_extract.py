@@ -7,9 +7,9 @@ from safetensors.torch import save_file
 import gradio as gr
 from rich import progress as rp
 from modules import shared, devices
-from modules.logger import log, console
+from sdnext_rs.logger import log, console
 from modules.ui_common import create_refresh_button
-from modules.call_queue import wrap_gradio_gpu_call
+from sdnext_rs.call_queue import wrap_gradio_gpu_call
 
 
 class SVDHandler:

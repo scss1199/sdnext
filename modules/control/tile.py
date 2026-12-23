@@ -1,7 +1,7 @@
 import time
 from PIL import Image
 from modules import shared, processing, images, sd_models, sd_vae
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 def get_tile(image: Image.Image, x: int, y: int, sx: int, sy: int) -> Image.Image:

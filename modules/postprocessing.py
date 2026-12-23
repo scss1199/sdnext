@@ -3,10 +3,13 @@ import tempfile
 
 from PIL import Image
 
-from modules import shared, images, devices, scripts_manager, scripts_postprocessing, infotext
-from modules.logger import log
+from modules import shared, images, devices
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs import scripts_postprocessing # Rust port; modules/scripts_postprocessing.py removed
+from sdnext_rs import infotext # Rust port; modules/infotext.py removed
+from sdnext_rs.logger import log
 from modules.shared import opts
-from modules.paths import resolve_output_path
+from sdnext_rs.paths import resolve_output_path
 
 
 def run_postprocessing(extras_mode, image, image_folder: list[tempfile.NamedTemporaryFile], input_dir, output_dir, show_extras_results, *args, save_output: bool = True):

@@ -1,10 +1,11 @@
 import os
 import time
 import diffusers
-from modules import shared, errors
-from modules.logger import log
+from modules import shared
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 from modules.lora import network
-from modules.lora import lora_common as l
+from sdnext_rs import lora_common as l
 
 
 diffuser_loaded = []

@@ -1,8 +1,9 @@
 import torch
 import diffusers
 import transformers
-from modules import shared, sd_models, sd_hijack_te, devices, model_quant
-from modules.logger import log
+from modules import shared, sd_models, devices, model_quant
+from sdnext_rs import sd_hijack_te # Rust port; modules/sd_hijack_te.py removed
+from sdnext_rs.logger import log
 
 
 def load_quants(kwargs, repo_id, cache_dir):

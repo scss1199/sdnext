@@ -2,8 +2,9 @@ import os
 import time
 import logging
 import torch
-from modules import shared, errors, devices, sd_models, sd_models_utils
-from modules.logger import log
+from modules import shared, devices, sd_models, sd_models_utils
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 from installer import setup_logging
 
 debug = os.environ.get('SD_COMPILE_DEBUG', None) is not None

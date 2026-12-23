@@ -1,6 +1,8 @@
 import gradio as gr
-from modules import scripts_manager, shared, ui_common, postprocessing, call_queue, generation_parameters_copypaste
-from modules.logger import log
+from modules import shared, ui_common, postprocessing, generation_parameters_copypaste
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs import call_queue # Rust port; modules/call_queue.py removed
+from sdnext_rs.logger import log
 
 
 def submit_info(image):

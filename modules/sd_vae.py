@@ -1,8 +1,9 @@
 import os
 import glob
 import torch
-from modules import shared, errors, paths, devices, sd_models, sd_detect
-from modules.logger import log
+from modules import shared, devices, sd_models, sd_detect
+from sdnext_rs import errors, paths # Rust port; modules/errors.py, modules/paths.py removed
+from sdnext_rs.logger import log
 
 
 vae_ignore_keys = {"model_ema.decay", "model_ema.num_updates"}

@@ -3,8 +3,10 @@ import json
 import torch
 import transformers
 from safetensors.torch import load_file
-from modules import shared, devices, files_cache, errors, model_quant
-from modules.logger import log
+from modules import shared, devices, model_quant
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+import sdnext_rs as files_cache # Rust port; modules/files_cache.py removed
+from sdnext_rs.logger import log
 
 
 te_dict = {}

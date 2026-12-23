@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     import torch
 
 
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 rocm_sdk: ModuleType | None = None

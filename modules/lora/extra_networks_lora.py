@@ -1,10 +1,11 @@
 import os
 import re
 import numpy as np
-from modules.lora import networks, lora_overrides, lora_load, lora_diffusers
-from modules.lora import lora_common as l
+from modules.lora import networks, lora_load, lora_diffusers
+from sdnext_rs import lora_overrides # Rust port; modules/lora.lora_overrides.py removed
+from sdnext_rs import lora_common as l
 from modules import extra_networks, shared, sd_models
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 debug = os.environ.get('SD_LORA_DEBUG', None) is not None

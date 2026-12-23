@@ -4,8 +4,8 @@ from pathlib import Path
 from pydantic import BaseModel
 from fastapi import Request, Header, UploadFile, Form
 from fastapi.exceptions import HTTPException
-from modules import paths
-from modules.logger import log
+from sdnext_rs import paths # Rust port; modules/paths.py removed
+from sdnext_rs.logger import log
 from modules.images import FilenameGenerator
 
 

@@ -1,7 +1,8 @@
 import os
 import time
-from modules import shared, devices, errors, sd_models, sd_checkpoint, model_quant
-from modules.logger import log
+from modules import shared, devices, sd_models, sd_checkpoint, model_quant
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 
 
 models = {

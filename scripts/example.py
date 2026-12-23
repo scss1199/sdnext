@@ -1,7 +1,8 @@
 import gradio as gr
 from diffusers.pipelines import StableDiffusionPipeline, StableDiffusionXLPipeline # pylint: disable=unused-import
-from modules import shared, scripts_manager, processing, sd_models, devices
-from modules.logger import log
+from modules import shared, processing, sd_models, devices
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs.logger import log
 
 """
 This is a simpler template for script for SD.Next that implements a custom pipeline

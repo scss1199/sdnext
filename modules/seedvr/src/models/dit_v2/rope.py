@@ -17,7 +17,7 @@ from typing import Optional, Tuple
 import torch
 from einops import rearrange
 from torch import nn
-from ...common.cache import Cache
+from sdnext_rs.seedvr_cache import Cache
 from ....rotary_embedding import RotaryEmbedding, apply_rotary_emb
 
 

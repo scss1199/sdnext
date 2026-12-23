@@ -2,7 +2,7 @@ import torch
 import transformers
 import diffusers
 from modules import shared, devices, sd_models, model_quant
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 class XOmniPipeline(diffusers.DiffusionPipeline):

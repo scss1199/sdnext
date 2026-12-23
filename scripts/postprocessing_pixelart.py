@@ -1,5 +1,6 @@
 import gradio as gr
-from modules import scripts_postprocessing, devices
+from modules import devices
+from sdnext_rs import scripts_postprocessing # Rust port; modules/scripts_postprocessing.py removed
 
 class ScriptPixelArt(scripts_postprocessing.ScriptPostprocessing):
     name = "PixelArt"

@@ -18,7 +18,7 @@ from einops import rearrange
 from torch import nn
 from torch.nn.modules.utils import _triple
 
-from ...common.cache import Cache
+from sdnext_rs.seedvr_cache import Cache
 from ...common.distributed.ops import gather_outputs, slice_inputs
 
 from . import na

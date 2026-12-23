@@ -5,7 +5,7 @@ from .apis import PdhExpandWildCardPathW, PdhOpenQueryW, PdhAddEnglishCounterW, 
 from .structures import PDH_HQUERY, PDH_HCOUNTER, PDH_FMT_COUNTERVALUE, PPDH_FMT_COUNTERVALUE_ITEM_W
 from .defines import PDH_FMT_LARGE, PDH_FMT_DOUBLE, PDH_FMT_NOSCALE, PDH_NOEXPANDCOUNTERS, PDH_MORE_DATA, PDH_OK
 from .msvcrt import malloc
-from .errors import PDHError
+from sdnext_rs.pdh_errors import PDHError
 
 
 class __InternalAbstraction(NamedTuple):

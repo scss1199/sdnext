@@ -3,8 +3,10 @@ import sys
 import copy
 import time
 import diffusers
-from modules import shared, errors, sd_models, sd_checkpoint, model_quant, devices, sd_hijack_te, sd_hijack_vae
-from modules.logger import log
+from modules import shared, sd_models, sd_checkpoint, model_quant, devices, sd_hijack_vae
+from sdnext_rs import sd_hijack_te # Rust port; modules/sd_hijack_te.py removed
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 from modules.video_models import models_def, video_utils, video_overrides, video_cache
 
 

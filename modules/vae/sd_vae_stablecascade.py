@@ -1,8 +1,9 @@
 import os
 from torch import nn
 import safetensors
-from modules import devices, paths
-from modules.logger import log
+from modules import devices
+from sdnext_rs import paths # Rust port; modules/paths.py removed
+from sdnext_rs.logger import log
 
 preview_model = None
 dtype = devices.dtype_vae

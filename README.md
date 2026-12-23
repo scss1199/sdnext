@@ -20,6 +20,46 @@ SD.Next is a powerful, open-source WebUI app for AI image and video generation, 
 </div>
 </br>
 
+## About this branch: `a770-rust`
+
+This is an experimental fork of [vladmandic/sdnext](https://github.com/vladmandic/sdnext), based on upstream commit `0eb4a98e0`. It is not an official SD.Next release; please do not report problems with this branch upstream. This is the main line of the fork; a variant that keeps all code in Python is in [`a770-python`](https://github.com/scss1199/sdnext/tree/a770-python).
+
+- 90 Python files were removed. Most were ported to the Rust extension `sdnext_rs` (PyO3, `rust/sdnext_rs`); some were unused.
+- Extensions can keep importing ported top-level modules by their old name (for example `modules.paths`); nested ones such as `modules.api.middleware` are not bridged.
+- The two framepack video scripts became a small Rust command line tool (`rust/fpcli`).
+- ESRGAN upscales the whole image in one pass when the output is at most 4 MP, instead of recomputing overlapping tiles. The upscaler model is reloaded every 32 uses.
+- The progress API skips decoding the live preview when the client sets `skip_current_image`.
+
+### Measured speed
+
+Measured on **one machine only**, so treat it as a data point, not a benchmark: Arc A770 16 GB (driver 32.0.101.8247), Core i9-14900K, Windows 11, Python 3.12, PyTorch 2.11.0+xpu, SDXL-type checkpoint, model already loaded, queue time excluded.
+
+| Test | Result |
+|---|---|
+| Whole-image ESRGAN, earlier workload | about 49.1 s to 44.0 s per image |
+| Full workflow, 36 consecutive images | median 35.8 s (range 35.1 to 41.1 s) |
+
+The rows use different workloads and must not be compared. The second row is 704x1152 for 14 steps at CFG 7, then 1056x1728 hires for 20 steps at denoise 0.85, then a 15-step face detailer, fixed seed, nothing else on the GPU; peak VRAM about 13.8 GB. The test tree also had local edits that are not in this branch and used a separate local client.
+
+### Install
+
+SD.Next does not start without the compiled module and no binary is provided. You need Git, Python 3.12, a Rust toolchain and the MSVC build tools. The Python that builds the module must have the same minor version as the one that runs SD.Next.
+
+```bat
+git clone -b a770-rust https://github.com/scss1199/sdnext
+cd sdnext\rust\sdnext_rs
+cargo build --release --locked
+copy target\release\sdnext_rs.dll ..\..\sdnext_rs.pyd
+cd ..\..
+webui.bat --use-ipex
+```
+
+### Known limitations
+
+- Tested on Windows with one A770 only. Linux and other GPUs are untested.
+- Another program using the GPU slowed images to 91 to 134 s.
+- Driver 32.0.101.9261 broke image generation on the test machine; 32.0.101.8247 works.
+
 ## Table of contents
 
 - [Documentation](https://vladmandic.github.io/sdnext-docs/)

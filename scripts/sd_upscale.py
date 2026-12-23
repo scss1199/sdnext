@@ -1,7 +1,8 @@
 import math
 import gradio as gr
 from PIL import Image
-from modules import processing, shared, images, devices, scripts_manager
+from modules import processing, shared, images, devices
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
 from modules.processing import get_processed
 from modules.shared import opts, state, log
 from modules.image.util import flatten

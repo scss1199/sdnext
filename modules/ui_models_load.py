@@ -5,8 +5,10 @@ import gradio as gr
 import torch
 import diffusers
 from huggingface_hub import hf_hub_download
-from modules import shared, errors, shared_items, sd_models, sd_checkpoint, devices, model_quant, modelloader
-from modules.logger import log
+from modules import shared, sd_models, sd_checkpoint, devices, model_quant, modelloader
+from sdnext_rs import shared_items # Rust port; modules/shared_items.py removed
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 
 
 debug_enabled = os.environ.get('SD_LOAD_DEBUG', None)

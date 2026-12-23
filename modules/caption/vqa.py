@@ -9,11 +9,12 @@ import torch
 import transformers
 import transformers.dynamic_module_utils
 from PIL import Image
-from modules import shared, devices, errors, model_quant, sd_models, sd_models_compile
+from modules import shared, devices, model_quant, sd_models, sd_models_compile
+from sdnext_rs import errors # Rust port; modules/errors.py removed
 from modules.sd_offload_aux import register_aux, deregister_aux, move_aux_to_gpu, offload_aux
-from modules.logger import log, console
+from sdnext_rs.logger import log, console
 from modules.caption import vqa_detection
-from modules.caption.models_def import vlm_models, vlm_system, vlm_default, vlm_prefill, vlm_prompts, vlm_prompt_mapping, vlm_prompt_placeholders, vlm_prompts_common, vlm_prompts_florence, vlm_prompts_moondream, vlm_prompts_moondream2, vlm_prompts_promptgen, get_vlm_repo
+from sdnext_rs.caption_models_def import vlm_models, vlm_system, vlm_default, vlm_prefill, vlm_prompts, vlm_prompt_mapping, vlm_prompt_placeholders, vlm_prompts_common, vlm_prompts_florence, vlm_prompts_moondream, vlm_prompts_moondream2, vlm_prompts_promptgen, get_vlm_repo
 
 # Debug logging - function-based to avoid circular import
 debug_enabled = os.environ.get('SD_CAPTION_DEBUG', None) is not None
@@ -1543,7 +1544,7 @@ class VQA:
         if batch_folder is not None:
             files += [f.name for f in batch_folder]
         if batch_str is not None and len(batch_str) > 0 and os.path.exists(batch_str) and os.path.isdir(batch_str):
-            from modules.files_cache import list_files
+            from sdnext_rs import list_files
             files += list(list_files(batch_str, ext_filter=['.png', '.jpg', '.jpeg', '.webp', '.jxl'], recursive=recursive))
         if len(files) == 0:
             log.warning('Caption batch: type=vlm no images')

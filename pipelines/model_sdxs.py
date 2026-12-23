@@ -1,8 +1,9 @@
 import time
 import diffusers
 import transformers
-from modules import shared, devices, errors, timer, sd_models, model_quant, sd_hijack_vae
-from modules.logger import log
+from modules import shared, devices, sd_models, model_quant, sd_hijack_vae
+from sdnext_rs import errors, timer # Rust port; dangling import of deleted modules/*.py fixed
+from sdnext_rs.logger import log
 from pipelines import generic
 
 

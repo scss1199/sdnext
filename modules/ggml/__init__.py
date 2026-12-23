@@ -1,4 +1,4 @@
-from modules.logger import log
+from sdnext_rs.logger import log
 import os
 import time
 import torch

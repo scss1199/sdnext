@@ -12,8 +12,9 @@ from torch.nn import functional as F
 from tqdm.rich import tqdm
 from modules.rife.ssim import ssim_matlab
 from modules.rife.model_rife import RifeModel
-from modules import devices, shared, paths
-from modules.logger import log
+from modules import devices, shared
+from sdnext_rs import paths # Rust port; modules/paths.py removed
+from sdnext_rs.logger import log
 
 
 model_url = 'https://github.com/vladmandic/rife/raw/main/model/flownet-v46.pkl'

@@ -1,9 +1,9 @@
 from diffusers.pipelines import StableDiffusionPipeline, StableDiffusionXLPipeline # pylint: disable=unused-import
 from modules import shared, processing, sd_models
-from modules.logger import log
+from sdnext_rs.logger import log
 from modules.pag.pipe_sd import StableDiffusionPAGPipeline
 from modules.pag.pipe_sdxl import StableDiffusionXLPAGPipeline
-from modules.control.units import detect
+from sdnext_rs import control_detect as detect
 
 
 orig_pipeline = None

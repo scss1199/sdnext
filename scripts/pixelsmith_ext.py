@@ -1,7 +1,8 @@
 import gradio as gr
 from PIL import Image
-from modules import scripts_manager, processing, shared, sd_models, devices, images
-from modules.logger import log
+from modules import processing, shared, sd_models, devices, images
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs.logger import log
 
 
 class PixelSmithScript(scripts_manager.Script):

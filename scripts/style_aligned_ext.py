@@ -2,8 +2,9 @@ import gradio as gr
 import torch
 import numpy as np
 import diffusers
-from modules import scripts_manager, processing, shared, devices
-from modules.logger import log
+from modules import processing, shared, devices
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs.logger import log
 
 
 handler = None

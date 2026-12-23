@@ -12,9 +12,8 @@ from rich import print # pylint: disable=redefined-builtin
 
 module_file = os.path.abspath(__file__)
 module_dir = os.path.dirname(module_file)
-module_spec = importlib.util.spec_from_file_location('infotext', os.path.join(module_dir, '..', 'modules', 'infotext.py'))
-infotext = importlib.util.module_from_spec(module_spec)
-module_spec.loader.exec_module(infotext)
+sys.path.insert(0, os.path.join(module_dir, '..'))
+from sdnext_rs import infotext # Rust port; modules/infotext.py removed # pylint: disable=wrong-import-position
 
 
 

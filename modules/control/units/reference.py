@@ -3,7 +3,7 @@ import time
 import diffusers.utils
 from diffusers import StableDiffusionPipeline, StableDiffusionXLPipeline
 from modules.shared import log, opts
-from modules.control.units import detect
+from sdnext_rs import control_detect as detect
 from modules import sd_models
 
 

@@ -2,7 +2,9 @@ import copy
 import random
 import shlex
 import gradio as gr
-from modules import sd_samplers, errors, scripts_manager
+from modules import sd_samplers
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs import errors # Rust port; modules/errors.py removed
 from modules.processing import get_processed, process_images
 from modules.shared import state, log
 

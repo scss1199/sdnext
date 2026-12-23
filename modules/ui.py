@@ -1,9 +1,15 @@
 import gradio as gr
 import gradio.routes
 import gradio.utils
-from modules import errors, timer, gr_hijack, shared, script_callbacks, ui_common, ui_symbols, ui_javascript, ui_sections, generation_parameters_copypaste, call_queue, scripts_manager
-from modules.logger import log
-from modules.api import mime
+from modules import gr_hijack, shared, script_callbacks, ui_common, ui_sections, generation_parameters_copypaste
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs import ui_javascript # Rust port; modules/ui_javascript.py removed
+from sdnext_rs import call_queue # Rust port; modules/call_queue.py removed
+from sdnext_rs import ui_symbols # Rust port; modules/ui_symbols.py removed
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs import timer # Rust port; modules/timer.py removed
+from sdnext_rs.logger import log
+from sdnext_rs import api_mime as mime
 
 
 errors.install()

@@ -1,7 +1,7 @@
 import os
 import re
 from pathlib import Path
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 # Map CivitAI model types to shared.opts directory settings and fallback subfolder names
@@ -25,7 +25,8 @@ TYPE_MAP = {
 
 
 def get_type_folder(model_type: str) -> Path:
-    from modules import shared, paths
+    from modules import shared
+    from sdnext_rs import paths # Rust port; modules/paths.py removed
     # Check for user-configured type folder overrides
     custom_json = getattr(shared.opts, 'civitai_save_type_folders', '') or ''
     if custom_json.strip():

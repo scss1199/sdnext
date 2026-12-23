@@ -7,7 +7,9 @@ from modules.control.units import xs # vislearn ControlNet-XS
 from modules.control.units import lite # vislearn ControlNet-XS
 from modules.control.units import t2iadapter # TencentARC T2I-Adapter
 from modules.control.units import reference # reference pipeline
-from modules import shared, ui_components, ui_symbols, ui_common, masking # pylint: disable=ungrouped-imports
+from modules import shared, ui_common, masking # pylint: disable=ungrouped-imports
+from sdnext_rs import ui_components # Rust port; modules/ui_components.py removed
+from sdnext_rs import ui_symbols # Rust port; modules/ui_symbols.py removed
 from modules import ui_control_helpers as helpers
 
 

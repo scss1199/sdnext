@@ -10,7 +10,7 @@ import transformers
 from PIL import Image
 from modules import shared, devices, sd_models
 from modules.sd_offload_aux import register_aux, deregister_aux, move_aux_to_gpu, offload_aux
-from modules.logger import log
+from sdnext_rs.logger import log
 from modules.caption import vqa_detection
 
 
@@ -400,7 +400,7 @@ def predict(question: str, image: Image.Image, repo: str, model_name: str | None
         return response
 
     except Exception as e:
-        from modules import errors
+        from sdnext_rs import errors # Rust port; modules/errors.py removed
         errors.display(e, 'Moondream3')
         return f"Error: {str(e)}"
     finally:

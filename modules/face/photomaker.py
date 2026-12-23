@@ -3,7 +3,7 @@ import numpy as np
 import torch
 import huggingface_hub as hf
 from modules import shared, processing, sd_models, devices
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 original_pipeline = None

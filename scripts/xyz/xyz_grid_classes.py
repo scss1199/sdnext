@@ -40,7 +40,8 @@ from scripts.xyz.xyz_grid_shared import ( # pylint: disable=no-name-in-module, u
     format_nothing,
     str_permutations,
  )
-from modules import shared, shared_items, sd_samplers, ipadapter, sd_models, sd_vae, sd_unet
+from modules import shared, sd_samplers, ipadapter, sd_models, sd_vae, sd_unet
+from sdnext_rs import shared_items # Rust port; modules/shared_items.py removed
 from modules.control.units import controlnet, t2iadapter
 from modules.control import processor
 

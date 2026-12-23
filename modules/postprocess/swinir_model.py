@@ -5,7 +5,7 @@ from rich.progress import Progress, TextColumn, BarColumn, TaskProgressColumn, T
 from modules.postprocess.swinir_model_arch import SwinIR as net
 from modules.postprocess.swinir_model_arch_v2 import Swin2SR as net2
 from modules import devices, shared
-from modules.logger import log, console
+from sdnext_rs.logger import log, console
 from modules.upscaler import Upscaler, compile_upscaler
 
 

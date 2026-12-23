@@ -2,7 +2,8 @@ import math
 import numpy as np
 import gradio as gr
 from PIL import Image, ImageDraw
-from modules import images, scripts_manager
+from modules import images
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
 from modules.processing import get_processed, process_images
 from modules.shared import opts, state
 

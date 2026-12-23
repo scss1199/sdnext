@@ -5,9 +5,9 @@ import contextlib
 import importlib.metadata
 import torch
 from installer import torch_info
-from modules.logger import log
+from sdnext_rs.logger import log
 from modules import rocm, attention
-from modules.errors import display, install as install_traceback
+from sdnext_rs.errors import display, install as install_traceback
 
 
 debug = os.environ.get('SD_DEVICE_DEBUG', None) is not None
@@ -214,7 +214,8 @@ def torch_gc(force: bool = False, fast: bool = False, reason: str | None = None)
 
     global previous_oom # pylint: disable=global-statement
     import gc
-    from modules import timer, memstats
+    from sdnext_rs import memstats
+    from sdnext_rs import timer # Rust port; modules/timer.py removed
     from modules.shared import cmd_opts
 
     t0 = time.time()
@@ -408,7 +409,7 @@ def test_triton(early: bool = False):
         line = str(e).splitlines()[0]
         log.warning(f"Triton test fail: {line}")
         if debug:
-            from modules import errors
+            from sdnext_rs import errors # Rust port; modules/errors.py removed
             errors.display(e, 'Triton')
     triton_version = None
     if triton_ok:

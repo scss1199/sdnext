@@ -1,8 +1,15 @@
 import os
 import gradio as gr
-from modules import timer, shared, paths, theme, sd_models, modelloader, generation_parameters_copypaste, call_queue, script_callbacks
-from modules import ui_common, ui_loadsave, ui_history, ui_components, ui_symbols
-from modules.logger import log
+from modules import shared, sd_models, modelloader, generation_parameters_copypaste, script_callbacks
+from sdnext_rs import theme # Rust port; modules/theme.py removed
+from sdnext_rs import call_queue # Rust port; modules/call_queue.py removed
+from sdnext_rs import paths # Rust port; modules/paths.py removed
+from sdnext_rs import timer # Rust port; modules/timer.py removed
+from modules import ui_common, ui_loadsave
+from sdnext_rs import ui_components # Rust port; modules/ui_components.py removed
+from sdnext_rs import ui_history # Rust port; modules/ui_history.py removed
+from sdnext_rs import ui_symbols # Rust port; modules/ui_symbols.py removed
+from sdnext_rs.logger import log
 
 
 text_settings = None # holds json of entire shared.opts

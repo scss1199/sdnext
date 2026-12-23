@@ -10,10 +10,14 @@ import diffusers
 import diffusers.loaders.single_file_utils
 import torch
 import huggingface_hub as hf
-from modules.logger import log
-from modules import timer, paths, shared, shared_items, modelloader, devices, script_callbacks, sd_vae, sd_unet, errors, sd_models_compile, sd_detect, model_quant, sd_hijack_te, sd_hijack_accelerate, sd_hijack_safetensors, attention
-from modules.memstats import memory_stats
-from modules.shared_helpers import walk_files
+from sdnext_rs.logger import log
+from modules import shared, modelloader, devices, script_callbacks, sd_vae, sd_unet, sd_models_compile, sd_detect, model_quant, sd_hijack_accelerate, sd_hijack_safetensors, attention
+from sdnext_rs import sd_hijack_te # Rust port; modules/sd_hijack_te.py removed
+from sdnext_rs import shared_items # Rust port; modules/shared_items.py removed
+from sdnext_rs import paths, errors # Rust port; modules/paths.py, modules/errors.py removed
+from sdnext_rs import timer # Rust port; modules/timer.py removed
+from sdnext_rs.memstats import memory_stats
+from sdnext_rs.shared_helpers import walk_files
 from modules.modeldata import model_data
 from modules.sd_checkpoint import CheckpointInfo, select_checkpoint, list_models, checkpoint_titles, get_closest_checkpoint_match, update_model_hashes, write_metadata, checkpoints_list # pylint: disable=unused-import
 from modules.sd_offload import get_module_names, disable_offload, set_diffuser_offload, apply_balanced_offload, set_accelerate # pylint: disable=unused-import
@@ -1364,8 +1368,10 @@ def reload_model_weights(sd_model=None, info=None, op='model', force=False, revi
 
 
 def clear_caches(full:bool=False):
-    from modules import prompt_parser_diffusers, memstats, sd_offload
-    from modules.lora import lora_common, lora_load
+    from modules import prompt_parser_diffusers, sd_offload
+    from sdnext_rs import memstats # Rust port; modules/memstats.py removed
+    from modules.lora import lora_load
+    from sdnext_rs import lora_common # Rust port; modules/lora.lora_common.py removed
     prompt_parser_diffusers.cache.clear()
     memstats.reset_stats()
     lora_common.loaded_networks.clear()

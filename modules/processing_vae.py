@@ -2,8 +2,9 @@ import os
 import time
 import numpy as np
 import torch
-from modules import shared, devices, errors, sd_models, sd_models_utils, sd_vae
-from modules.logger import log
+from modules import shared, devices, sd_models, sd_models_utils, sd_vae
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 from modules.vae import sd_vae_taesd
 
 

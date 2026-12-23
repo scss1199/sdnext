@@ -1,4 +1,4 @@
-from modules.logger import log
+from sdnext_rs.logger import log
 from typing import Any, Dict, Optional
 import numpy as np
 import torch

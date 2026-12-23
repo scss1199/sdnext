@@ -8,8 +8,9 @@ import torch
 from safetensors.torch import load_file
 import diffusers
 import transformers
-from modules import shared, devices, errors
-from modules.logger import log
+from modules import shared, devices
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 
 
 class Recipe:

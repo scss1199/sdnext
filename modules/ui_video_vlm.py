@@ -1,6 +1,6 @@
 import gradio as gr
 from PIL import Image
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 models = [

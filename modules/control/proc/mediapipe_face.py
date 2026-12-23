@@ -10,7 +10,7 @@ checked_ok = False
 def check_dependencies():
     global checked_ok # pylint: disable=global-statement
     from installer import installed, install
-    from modules.logger import log
+    from sdnext_rs.logger import log
     packages = [('mediapipe', 'mediapipe')]
     for pkg in packages:
         if not installed(pkg[1], quiet=True):

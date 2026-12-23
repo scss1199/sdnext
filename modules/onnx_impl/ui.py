@@ -12,10 +12,10 @@ def get_recursively(d: dict | list, *args):
 
 def create_ui():
     from modules.ui_common import create_refresh_button
-    from modules.ui_components import DropdownMulti
+    from sdnext_rs.ui_components import DropdownMulti
     from modules.shared import log, opts, cmd_opts, refresh_checkpoints
     from modules.sd_models import checkpoint_titles, get_closest_checkpoint_match
-    from modules.paths import sd_configs_path
+    from sdnext_rs.paths import sd_configs_path
     from .execution_providers import ExecutionProvider, install_execution_provider
     from .utils import check_diffusers_cache
 

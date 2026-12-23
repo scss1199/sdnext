@@ -20,7 +20,7 @@ from abc import ABC, abstractmethod, abstractproperty
 from typing import Tuple, Union
 import torch
 
-from ..types import PredictionType
+from sdnext_rs.seedvr_types import PredictionType
 from ..utils import expand_dims
 
 

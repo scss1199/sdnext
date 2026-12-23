@@ -53,7 +53,12 @@ package-lock.json
 cache
 tunableop_results*.csv
 
+# rust build output
+/rust/**/target/
+/sdnext_rs.pyd
+
 # force included
+!/rust/**/Cargo.lock
 !webui.bat
 !webui.sh
 !package.json

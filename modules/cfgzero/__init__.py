@@ -1,7 +1,7 @@
 # reference: <https://github.com/WeichenFan/CFG-Zero-star>
 
 from modules import shared, processing, sd_models
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 orig_pipeline = None

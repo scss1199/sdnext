@@ -1,7 +1,8 @@
 import math
 from PIL import Image, ImageChops, ImageDraw
-from modules import shared, errors, images
-from modules.logger import log
+from modules import shared, images
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 
 
 FONT_SIZE=48

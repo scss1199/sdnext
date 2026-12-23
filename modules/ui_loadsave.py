@@ -1,8 +1,8 @@
 from typing import TYPE_CHECKING, cast
 import os
 import gradio as gr
-from modules.logger import log
-from modules.ui_components import ToolButton
+from sdnext_rs.logger import log
+from sdnext_rs.ui_components import ToolButton
 
 
 debug_ui = os.environ.get('SD_UI_DEBUG', None)
@@ -123,7 +123,7 @@ class UiLoadsave:
         return readfile(self.filename, as_type="dict")
 
     def write_to_file(self, current_ui_settings):
-        from modules.json_helpers import writefile
+        from sdnext_rs import writefile
         writefile(current_ui_settings, self.filename)
 
     def dump_defaults(self):

@@ -12,8 +12,10 @@ ported to modules/consistory
 import time
 import gradio as gr
 import diffusers
-from modules import scripts_manager, devices, errors, processing, shared, sd_models, sd_samplers
-from modules.logger import log
+from modules import devices, processing, shared, sd_models, sd_samplers
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 
 
 class ConsiStoryScript(scripts_manager.Script):

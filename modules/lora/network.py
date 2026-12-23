@@ -1,7 +1,8 @@
 import os
 import enum
 from collections import namedtuple
-from modules import hashes, shared, sd_checkpoint
+from modules import shared, sd_checkpoint
+import sdnext_rs as hashes
 
 
 NetworkWeights = namedtuple('NetworkWeights', ['network_key', 'sd_key', 'w', 'sd_module'])

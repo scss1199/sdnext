@@ -2,7 +2,7 @@ import os
 import time
 import gradio as gr
 from installer import install
-from modules.logger import log
+from sdnext_rs.logger import log
 from modules.shared import opts
 
 

@@ -1,7 +1,7 @@
 import torch
 from PIL import Image
 from modules import shared, devices
-from modules.logger import log
+from sdnext_rs.logger import log
 from modules.upscaler import Upscaler, UpscalerData
 
 

@@ -1,8 +1,9 @@
 from typing import Optional
 from threading import Lock
 from pydantic import BaseModel, Field # pylint: disable=no-name-in-module
-from modules import errors, shared, processing_helpers
-from modules.logger import log
+from modules import shared, processing_helpers
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 from modules.api import models, helpers
 from modules.control import run
 

@@ -9,19 +9,23 @@ from enum import Enum
 from typing import TYPE_CHECKING
 import gradio as gr
 from installer import print_dict # pylint: disable=unused-import
-from modules.logger import log
+from sdnext_rs.logger import log
 log.debug('Initializing: shared module')
 
 import modules.memmon
-import modules.paths as paths
-from modules.json_helpers import readfile # pylint: disable=W0611
-from modules.shared_helpers import listdir, req # pylint: disable=W0611
-from modules import errors, devices, shared_state, cmd_args, theme, history, files_cache # pylint: disable=unused-import
-from modules.shared_defaults import get_default_modes
-from modules.memstats import memory_stats # pylint: disable=unused-import
+import sdnext_rs.paths as paths
+from sdnext_rs import readfile # pylint: disable=W0611
+from sdnext_rs.shared_helpers import listdir, req # pylint: disable=W0611
+from modules import devices, cmd_args, history  # pylint: disable=unused-import
+from sdnext_rs import shared_state # Rust port; modules/shared_state.py removed
+from sdnext_rs import theme # Rust port; modules/theme.py removed
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+import sdnext_rs as files_cache # Rust port; modules/files_cache.py removed
+from sdnext_rs import get_default_modes
+from sdnext_rs.memstats import memory_stats # pylint: disable=unused-import
 
 log.debug('Initializing: pipelines')
-from modules import shared_items # pylint: disable=unused-import
+from sdnext_rs import shared_items # pylint: disable=unused-import
 from modules.caption.openclip import get_clip_models, refresh_clip_models # pylint: disable=unused-import
 from modules.caption.vqa import vlm_models, vlm_prompts, vlm_system, vlm_default # pylint: disable=unused-import
 
@@ -29,7 +33,7 @@ from modules.caption.vqa import vlm_models, vlm_prompts, vlm_system, vlm_default
 if TYPE_CHECKING:
     # Behavior modified by __future__.annotations
     from diffusers import DiffusionPipeline
-    from modules.shared_legacy import LegacyOption
+    from sdnext_rs.shared_legacy import LegacyOption
     from modules.ui_extra_networks import ExtraNetworksPage
 
 
@@ -159,9 +163,9 @@ log.debug('Initializing: settings')
 from modules import ui_definitions
 from modules.ui_definitions import OptionInfo, options_section # pylint: disable=unused-import
 options_templates = ui_definitions.create_settings(cmd_opts)
-from modules.shared_legacy import get_legacy_options
+from sdnext_rs.shared_legacy import get_legacy_options
 options_templates.update(get_legacy_options())
-from modules.options_handler import Options
+from sdnext_rs import Options # Rust port; modules/options_handler.py removed
 config_filename = cmd_opts.config
 secrets_filename = cmd_opts.secrets
 opts = Options(options_templates, restricted=restricted_opts, filename=config_filename, secrets=secrets_filename)

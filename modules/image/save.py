@@ -3,11 +3,12 @@ import sys
 import queue
 import datetime
 import threading
-import piexif.helper
 from PIL import Image, PngImagePlugin
-from modules import shared, script_callbacks, errors, paths
-from modules.logger import log
-from modules.json_helpers import writefile
+import sdnext_rs
+from modules import shared, script_callbacks
+from sdnext_rs import errors, paths # Rust port; modules/errors.py, modules/paths.py removed
+from sdnext_rs.logger import log
+from sdnext_rs import writefile
 from modules.image.grid import check_grid_size
 from modules.image.namegen import FilenameGenerator
 from modules.image.watermark import set_watermark
@@ -39,8 +40,7 @@ def atomically_save_image():
         jobid = shared.state.begin('Save image')
         shared.state.image_history += 1
         if len(exifinfo) > 2:
-            with open(paths.params_path, "w", encoding="utf8") as file:
-                file.write(exifinfo)
+            sdnext_rs.write_text(paths.params_path, exifinfo)
         fn = filename + extension
         filename = filename.strip()
         if extension[0] != '.': # add dot if missing
@@ -54,14 +54,12 @@ def atomically_save_image():
         # additional metadata saved in files
         if shared.opts.save_txt and len(exifinfo) > 0:
             try:
-                with open(filename_txt, "w", encoding="utf8") as file:
-                    file.write(f"{exifinfo}\n")
+                sdnext_rs.write_text(filename_txt, f"{exifinfo}\n")
                 log.info(f'Save: text="{filename_txt}" len={len(exifinfo)}')
             except Exception as e:
                 log.warning(f'Save failed: description={filename_txt} {e}')
 
         # actual save
-        exifinfo_dump = piexif.helper.UserComment.dump(exifinfo, encoding="unicode")
         if image_format == 'PNG':
             pnginfo_data = PngImagePlugin.PngInfo()
             for k, v in params.pnginfo.items():
@@ -83,7 +81,7 @@ def atomically_save_image():
             }
             if shared.opts.image_metadata:
                 debug_save(f'Save exif: {exifinfo}')
-                save_args['exif'] = piexif.dump({ "Exif": { piexif.ExifIFD.UserComment: exifinfo_dump } })
+                save_args['exif'] = sdnext_rs.exif_usercomment(exifinfo) # Rust, == piexif.dump(UserComment unicode)
         elif image_format == 'WEBP':
             if image.mode == 'I;16':
                 image = image.point(lambda p: p * 0.0038910505836576).convert("RGB")
@@ -94,7 +92,7 @@ def atomically_save_image():
             }
             if shared.opts.image_metadata:
                 debug_save(f'Save exif: {exifinfo}')
-                save_args['exif'] = piexif.dump({ "Exif": { piexif.ExifIFD.UserComment: exifinfo_dump } })
+                save_args['exif'] = sdnext_rs.exif_usercomment(exifinfo) # Rust, == piexif.dump(UserComment unicode)
         elif image_format == 'JXL':
             if image.mode == 'I;16':
                 image = image.point(lambda p: p * 0.0038910505836576).convert("RGB")
@@ -107,12 +105,15 @@ def atomically_save_image():
             }
             if shared.opts.image_metadata:
                 debug_save(f'Save exif: {exifinfo}')
-                save_args['exif'] = piexif.dump({ "Exif": { piexif.ExifIFD.UserComment: exifinfo_dump } })
+                save_args['exif'] = sdnext_rs.exif_usercomment(exifinfo) # Rust, == piexif.dump(UserComment unicode)
         else:
             save_args = { 'quality': shared.opts.jpeg_quality }
         try:
             debug_save(f'Save args: {save_args}')
-            image.save(fn, format=image_format, **save_args)
+            if image_format == 'PNG' and image.mode in ('RGB', 'RGBA', 'L') and not image.info.get('icc_profile') and 'transparency' not in image.info:
+                sdnext_rs.save_png(fn, image.mode, image.width, image.height, image.tobytes(), [(k, str(v)) for k, v in params.pnginfo.items()] if shared.opts.image_metadata else []) # Rust, byte-identical to PIL
+            else:
+                image.save(fn, format=image_format, **save_args)
         except Exception as e:
             log.error(f'Save failed: file="{fn}" format={image_format} args={save_args} {e}')
             errors.display(e, 'Image save')

@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from typing import Sequence, Union
 import torch
 
-from ..types import SamplingDirection
+from sdnext_rs.seedvr_types import SamplingDirection
 
 
 class Timesteps(ABC):

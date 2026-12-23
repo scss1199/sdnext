@@ -8,9 +8,10 @@ from fastapi.responses import JSONResponse
 from starlette.websockets import WebSocket, WebSocketState
 from pydantic import BaseModel, Field # pylint: disable=no-name-in-module
 from PIL import Image
-from modules import shared, images, files_cache, modelstats
-from modules.logger import log
-from modules.paths import resolve_output_path
+from modules import shared, images, modelstats
+import sdnext_rs as files_cache # Rust port; modules/files_cache.py removed
+from sdnext_rs.logger import log
+from sdnext_rs.paths import resolve_output_path
 
 
 debug = log.debug if os.environ.get('SD_BROWSER_DEBUG', None) is not None else lambda *args, **kwargs: None

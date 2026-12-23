@@ -1,7 +1,7 @@
 from pydantic import BaseModel, Field # pylint: disable=no-name-in-module
 from fastapi.exceptions import HTTPException
 from modules import shared
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 class ReqFramepack(BaseModel):

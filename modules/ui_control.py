@@ -2,11 +2,16 @@ import os
 import time
 import gradio as gr
 from modules.control import unit
-from modules import errors, shared, progress, generation_parameters_copypaste, call_queue, scripts_manager, masking, images, processing_vae, timer # pylint: disable=ungrouped-imports
+from modules import shared, generation_parameters_copypaste, masking, images, processing_vae  # pylint: disable=ungrouped-imports
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs import progress # Rust port; modules/progress.py removed
+from sdnext_rs import call_queue # Rust port; modules/call_queue.py removed
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs import timer # Rust port; modules/timer.py removed
 from modules import ui_common, ui_sections, ui_guidance
 from modules import ui_control_helpers as helpers
-from modules.logger import log
-from modules.memstats import ram_stats
+from sdnext_rs.logger import log
+from sdnext_rs.memstats import ram_stats
 import installer
 
 

@@ -6,8 +6,10 @@ import numpy as np
 import torch
 import einops
 from PIL import Image
-from modules import shared, errors ,timer, rife, processing
-from modules.logger import log
+from modules import shared, rife, processing
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs import timer # Rust port; modules/timer.py removed
+from sdnext_rs.logger import log
 from modules.video_models.video_utils import check_av
 
 
@@ -30,7 +32,7 @@ def get_video_filename(p:processing.StableDiffusionProcessingVideo):
 
 
 def save_params(p, filename: str | None = None):
-    from modules.paths import params_path
+    from sdnext_rs.paths import params_path
     if p is None:
         dct = {}
     else:

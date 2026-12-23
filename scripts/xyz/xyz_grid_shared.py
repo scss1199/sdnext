@@ -3,7 +3,7 @@
 import os
 import re
 from modules import shared, processing, sd_samplers, sd_models, sd_vae, sd_unet
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 re_range = re.compile(r'([-+]?[0-9]*\.?[0-9]+)-([-+]?[0-9]*\.?[0-9]+):?([0-9]+)?')

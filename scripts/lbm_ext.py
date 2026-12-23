@@ -1,8 +1,9 @@
 from copy import deepcopy
 from PIL import Image
 import gradio as gr
-from modules import scripts_manager, processing, shared, devices
-from modules.logger import log
+from modules import processing, shared, devices
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs.logger import log
 
 
 birefnet = None

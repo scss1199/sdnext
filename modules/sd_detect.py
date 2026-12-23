@@ -2,8 +2,10 @@ import os
 import time
 import torch
 import diffusers
-from modules import shared, shared_items, devices, errors, model_tools
-from modules.logger import log
+from modules import shared, devices, model_tools
+from sdnext_rs import shared_items # Rust port; modules/shared_items.py removed
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 
 
 debug_load = os.environ.get('SD_LOAD_DEBUG', None)

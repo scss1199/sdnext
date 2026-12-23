@@ -12,8 +12,9 @@ import json
 from typing import TYPE_CHECKING
 from PIL import Image
 import transformers
-from modules import processing, shared, devices, sd_models, errors, model_quant
-from modules.logger import log
+from modules import processing, shared, devices, sd_models, model_quant
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 
 if TYPE_CHECKING:
     from diffusers import DiffusionPipeline

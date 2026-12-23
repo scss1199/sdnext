@@ -2,7 +2,7 @@ import os
 import torch
 import diffusers
 from modules import shared, processing
-from modules.logger import log
+from sdnext_rs.logger import log
 from modules.video_models.models_def import Model
 
 

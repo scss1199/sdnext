@@ -1,7 +1,7 @@
 import os
 import copy
 from modules import shared
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 debug = log.trace if os.environ.get('SD_SAMPLER_DEBUG', None) is not None else lambda *args, **kwargs: None

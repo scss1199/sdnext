@@ -2,9 +2,10 @@ from __future__ import annotations
 import os
 from datetime import datetime, timezone
 import git
-from modules import shared, errors
-from modules.logger import log
-from modules.paths import extensions_dir, extensions_builtin_dir
+from modules import shared
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
+from sdnext_rs.paths import extensions_dir, extensions_builtin_dir
 
 
 extensions: list[Extension] = []
@@ -186,7 +187,7 @@ class Extension:
                 self.remote = None
 
     def list_files(self, subdir: str, extension: str):
-        from modules.scripts_manager import ScriptFile
+        from sdnext_rs.scripts_manager import ScriptFile
         dirpath = os.path.join(self.path, subdir)
         res: list[ScriptFile] = []
         if not os.path.isdir(dirpath):

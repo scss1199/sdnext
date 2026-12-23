@@ -1,8 +1,9 @@
 import gradio as gr
 from PIL import Image
 import numpy as np
-from modules import shared, scripts_manager, processing, masking
-from modules.logger import log
+from modules import shared, processing, masking
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs.logger import log
 
 """
 Automatic Color Inpaint Script for SD.NEXT - SD & SDXL Support

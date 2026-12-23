@@ -1,6 +1,7 @@
 import gradio as gr
 import installer
-from modules import scripts_manager, shared
+from modules import shared
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
 
 # rocm_mgr exposes package-internal helpers (prefixed _) that are intentionally called here
 # pylint: disable=protected-access

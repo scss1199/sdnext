@@ -3,20 +3,20 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 import safetensors.torch
 import torch
-import modules.memstats
+import sdnext_rs.memstats # Rust port; modules/memstats.py removed
 import modules.devices as devices
-from modules.logger import console
-from modules.logger import log
+from sdnext_rs.logger import console
+from sdnext_rs.logger import log
 from modules.sd_models import read_state_dict
 from modules.merging import merge_methods
-from modules.merging.merge_utils import WeightClass
+from sdnext_rs.merge_utils import WeightClass
 from modules.merging.merge_rebasin import (
     apply_permutation,
     update_model_a,
     weight_matching,
 )
-from modules.merging.merge_PermSpec import sdunet_permutation_spec
-from modules.merging.merge_PermSpec_SDXL import sdxl_permutation_spec
+from sdnext_rs.merge_permspec import sdunet_permutation_spec
+from sdnext_rs.merge_permspec_sdxl import sdxl_permutation_spec
 ##########################################################
 # Files in modules.merging are heavily modified
 # versions of sd-meh by @s1dxl used with his blessing
@@ -68,7 +68,7 @@ def restore_sd_model(original_model: dict, merged_model: dict) -> dict:
 
 
 def log_vram(txt=""):
-    log.debug(f"Merge {txt}: {modules.memstats.memory_stats()}")
+    log.debug(f"Merge {txt}: {sdnext_rs.memstats.memory_stats()}")
 
 
 def load_thetas(

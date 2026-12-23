@@ -2,7 +2,7 @@ from types import MethodType
 import accelerate
 from diffusers import FluxPipeline
 from modules import shared, sd_models
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 def apply_flux(pipe: FluxPipeline):

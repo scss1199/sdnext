@@ -4,9 +4,10 @@ import re
 import time
 from typing import TYPE_CHECKING
 import torch
-from modules.lora import lora_common as l
-from modules import shared, devices, errors, model_quant
-from modules.logger import log
+from sdnext_rs import lora_common as l
+from modules import shared, devices, model_quant
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 
 if TYPE_CHECKING:
     from collections.abc import Callable

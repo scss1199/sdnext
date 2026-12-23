@@ -3,8 +3,9 @@ import time
 import json
 import torch
 import requests
-from modules import devices, errors
-from modules.logger import log
+from modules import devices
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 
 
 def get_t5_prompt_embeds(

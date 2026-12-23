@@ -1,5 +1,6 @@
 import gradio as gr
-from modules import video, scripts_postprocessing
+from modules import video
+from sdnext_rs import scripts_postprocessing # Rust port; modules/scripts_postprocessing.py removed
 
 
 class ScriptPostprocessingVideo(scripts_postprocessing.ScriptPostprocessing):

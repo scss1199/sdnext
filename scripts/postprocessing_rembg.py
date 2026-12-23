@@ -1,7 +1,7 @@
 import os
 import gradio as gr
 from PIL import Image
-from modules import scripts_postprocessing
+from sdnext_rs import scripts_postprocessing
 
 
 models = [
@@ -60,7 +60,7 @@ class ScriptPostprocessingRembg(scripts_postprocessing.ScriptPostprocessing):
             }
 
     def process(self, pp: scripts_postprocessing.PostprocessedImage, model, merge_alpha, refine, mask_only, postprocess_mask, alpha_matting, alpha_matting_foreground_threshold, alpha_matting_background_threshold, alpha_matting_erode_size): # pylint: disable=arguments-differ
-        from modules.logger import log
+        from sdnext_rs.logger import log
         if not model or model == "none":
             return pp
         if isinstance(pp, Image.Image):
@@ -85,7 +85,7 @@ class ScriptPostprocessingRembg(scripts_postprocessing.ScriptPostprocessing):
                     install(pkg, no_deps=True, ignore=False)
                 import rembg
                 if "U2NET_HOME" not in os.environ:
-                    from modules.paths import models_path
+                    from sdnext_rs.paths import models_path
                     os.environ["U2NET_HOME"] = os.path.join(models_path, "Rembg")
                 image = rembg.remove(image,
                                     post_process_mask=postprocess_mask,

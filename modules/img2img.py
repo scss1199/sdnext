@@ -3,12 +3,14 @@ import itertools # SBM Batch frames
 import numpy as np
 import filetype
 from PIL import Image, ImageOps, ImageFilter, ImageEnhance, ImageChops, UnidentifiedImageError
-from modules import scripts_manager, shared, processing, images, errors
-from modules.logger import log
+from modules import shared, processing, images
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 from modules.generation_parameters_copypaste import create_override_settings_dict
 from modules.ui_common import plaintext_to_html
-from modules.memstats import memory_stats
-from modules.paths import resolve_output_path
+from sdnext_rs.memstats import memory_stats
+from sdnext_rs.paths import resolve_output_path
 
 
 debug = log.trace if os.environ.get('SD_PROCESS_DEBUG', None) is not None else lambda *args, **kwargs: None

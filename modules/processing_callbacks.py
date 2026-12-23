@@ -2,8 +2,9 @@ import os
 import time
 import torch
 import numpy as np
-from modules import shared, devices, processing_correction, timer, prompt_parser_diffusers
-from modules.logger import log
+from modules import shared, devices, processing_correction, prompt_parser_diffusers
+from sdnext_rs import timer # Rust port; modules/timer.py removed
+from sdnext_rs.logger import log
 
 
 p = None

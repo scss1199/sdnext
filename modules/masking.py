@@ -7,9 +7,10 @@ import numpy as np
 import cv2
 from PIL import Image, ImageFilter, ImageOps
 from transformers import SamModel, SamImageProcessor, MaskGenerationPipeline
-from modules import shared, errors, devices, paths, sd_models
-from modules.logger import log
-from modules.memstats import memory_stats
+from modules import shared, devices, sd_models
+from sdnext_rs import errors, paths # Rust port; modules/errors.py, modules/paths.py removed
+from sdnext_rs.logger import log
+from sdnext_rs.memstats import memory_stats
 
 
 debug = log.trace if os.environ.get('SD_MASK_DEBUG', None) is not None else lambda *args, **kwargs: None

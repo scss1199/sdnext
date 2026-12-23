@@ -8,7 +8,7 @@ import shlex
 import subprocess
 
 import installer
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 debug_install = log.debug if os.environ.get('SD_INSTALL_DEBUG', None) is not None else lambda *args, **kwargs: None
@@ -27,7 +27,7 @@ skip_install = False # parsed by some extensions
 
 
 try:
-    from modules.timer import launch, init
+    from sdnext_rs.timer import launch, init
     rec = launch.record
     init_summary = init.summary
 except Exception:
@@ -47,9 +47,9 @@ def init_args():
 
 def init_paths():
     global script_path, extensions_dir # pylint: disable=global-statement
-    import modules.paths
-    script_path = modules.paths.script_path
-    extensions_dir = modules.paths.extensions_dir
+    import sdnext_rs.paths
+    script_path = sdnext_rs.paths.script_path
+    extensions_dir = sdnext_rs.paths.extensions_dir
     sys.path.insert(0, script_path)
     rec('paths')
 
@@ -153,7 +153,7 @@ def run_extension_installer(ext_dir): # compatibility function
 
 
 def get_memory_stats(detailed:bool=False):
-    from modules.memstats import ram_stats, memory_stats
+    from sdnext_rs.memstats import ram_stats, memory_stats
     if not detailed:
         res = ram_stats()
         return f'{res["used"]}/{res["total"]}'
@@ -293,7 +293,7 @@ def main():
                 log.warning(f'Setup complete with errors: {installer.errors}')
                 log.warning(f'See log file for more details: {installer.log_file}')
         if args.enso and not args.skip_git:
-            from modules import enso
+            from sdnext_rs import enso
             enso.install()
             if args.upgrade:
                 enso.update()

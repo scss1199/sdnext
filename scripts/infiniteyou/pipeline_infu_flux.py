@@ -28,7 +28,7 @@ from insightface.utils import face_align
 from PIL import Image
 
 from modules import shared, devices, model_quant
-from modules.logger import log
+from sdnext_rs.logger import log
 from .pipeline_flux_infusenet import FluxInfuseNetPipeline
 from .resampler import Resampler
 

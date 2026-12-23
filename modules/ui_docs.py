@@ -2,8 +2,9 @@ import os
 import time
 import gradio as gr
 from installer import install
-from modules import ui_symbols, ui_components
-from modules.logger import log
+from sdnext_rs import ui_components
+from sdnext_rs import ui_symbols # Rust port; modules/ui_symbols.py removed
+from sdnext_rs.logger import log
 
 
 class Page:

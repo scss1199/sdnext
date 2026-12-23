@@ -1,7 +1,7 @@
 # MIT-Han-Lab Nunchaku: <https://github.com/mit-han-lab/nunchaku>
 
 from installer import pip
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 ok = False
@@ -100,7 +100,7 @@ def install_nunchaku(force=False):
 
 
 if __name__ == '__main__':
-    from modules.logger import setup_logging
+    from sdnext_rs.logger import setup_logging
     setup_logging()
     log.info('Nunchaku: manual install')
     install_nunchaku(force=True)

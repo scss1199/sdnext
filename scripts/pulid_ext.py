@@ -4,8 +4,10 @@ import time
 import contextlib
 import gradio as gr
 from PIL import Image
-from modules import shared, devices, errors, scripts_manager, processing, processing_helpers, sd_models
-from modules.logger import log
+from modules import shared, devices, processing, processing_helpers, sd_models
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 
 
 debug = os.environ.get('SD_PULID_DEBUG', None) is not None

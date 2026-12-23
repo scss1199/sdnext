@@ -2,8 +2,10 @@ import time
 from PIL import Image
 import gradio as gr
 import gradio.processing_utils
-from modules import scripts_manager, patches, gr_tempdir
-from modules.logger import log
+from modules import gr_tempdir
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs import patches # Rust port; modules/patches.py removed
+from sdnext_rs.logger import log
 
 
 hijacked = False

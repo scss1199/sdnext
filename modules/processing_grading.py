@@ -10,7 +10,7 @@ import torch
 import numpy as np
 from PIL import Image
 from modules import devices
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 debug_enabled = os.environ.get('SD_GRADING_DEBUG', None) is not None

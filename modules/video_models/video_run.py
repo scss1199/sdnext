@@ -1,10 +1,12 @@
 import os
 import copy
 import time
-from modules import shared, errors, sd_models, processing, devices, images, ui_common
-from modules.logger import log
-from modules.video_models import models_def, video_utils, video_load, video_vae, video_overrides, video_save, video_prompt
-from modules.paths import resolve_output_path
+from modules import shared, sd_models, processing, devices, images, ui_common
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
+from modules.video_models import models_def, video_utils, video_load, video_vae, video_overrides, video_save
+from sdnext_rs import video_prompt # Rust port; modules/video_models.video_prompt.py removed
+from sdnext_rs.paths import resolve_output_path
 
 
 debug = log.trace if os.environ.get('SD_VIDEO_DEBUG', None) is not None else lambda *args, **kwargs: None

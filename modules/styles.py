@@ -5,8 +5,10 @@ import csv
 import json
 import time
 import random
-from modules import files_cache, shared, infotext, sd_models, sd_vae
-from modules.logger import log
+from modules import shared, sd_models, sd_vae
+from sdnext_rs import infotext # Rust port; modules/infotext.py removed
+import sdnext_rs as files_cache # Rust port; modules/files_cache.py removed
+from sdnext_rs.logger import log
 
 
 debug_enabled = os.environ.get('SD_STYLES_DEBUG', None) is not None
@@ -294,7 +296,7 @@ def apply_styles_to_extra(p, style: Style):
 
 class StyleDatabase:
     def __init__(self, opts):
-        from modules import paths
+        from sdnext_rs import paths # Rust port; modules/paths.py removed
 
         self.no_style = Style("None")
         self.styles = {}

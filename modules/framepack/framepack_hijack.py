@@ -1,4 +1,4 @@
-from modules.logger import log
+from sdnext_rs.logger import log
 DEFAULT_PROMPT_TEMPLATE = { # hunyuanvideo reference prompt template
     "template": (
         "<|start_header_id|>system<|end_header_id|>\n\nDescribe the video by detailing the following aspects: "

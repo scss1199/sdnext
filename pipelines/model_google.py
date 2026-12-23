@@ -2,7 +2,7 @@ import io
 import os
 import time
 from PIL import Image
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 image_size_buckets = {

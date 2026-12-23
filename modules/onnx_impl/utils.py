@@ -151,7 +151,7 @@ def get_base_constructor(cls: type[diffusers.DiffusionPipeline], is_refiner: boo
 
 
 def get_io_config(submodel: str, is_sdxl: bool):
-    from modules.paths import sd_configs_path
+    from sdnext_rs.paths import sd_configs_path
 
     with open(os.path.join(sd_configs_path, "olive", 'sdxl' if is_sdxl else 'sd', f"{submodel}.json"), encoding="utf-8") as config_file:
         io_config: dict[str, Any] = json.load(config_file)["input_model"]["config"]["io_config"]

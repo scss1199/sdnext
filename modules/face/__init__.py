@@ -1,8 +1,9 @@
 import os
 import gradio as gr
 from PIL import Image
-from modules import scripts_manager, processing, shared, images
-from modules.logger import log
+from modules import processing, shared, images
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs.logger import log
 
 
 debug = log.trace if os.environ.get('SD_FACE_DEBUG', None) is not None else lambda *args, **kwargs: None

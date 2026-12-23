@@ -40,7 +40,7 @@ _mock_taesd.CQYAN_MODELS = {}
 _mock_taesd.encode = lambda x: torch.zeros(1, 4, 8, 8)
 sys.modules['modules.vae.sd_vae_taesd'] = _mock_taesd
 
-from modules.errors import log
+from sdnext_rs.errors import log
 
 # Results tracking
 results = {

@@ -5,7 +5,7 @@ from rich.progress import Progress, TextColumn, BarColumn, TaskProgressColumn, T
 import modules.postprocess.esrgan_model_arch as arch
 from modules import images, devices, shared
 from modules.image.grid import split_grid
-from modules.logger import log, console
+from sdnext_rs.logger import log, console
 from modules.upscaler import Upscaler, UpscalerData, compile_upscaler
 
 
@@ -131,10 +131,26 @@ class UpscalerESRGAN(Upscaler):
             return img
         model.to(devices.device)
         img = esrgan_upscale(model, img)
-        if shared.opts.upscaler_unload and selected_model in self.models:
-            del self.models[selected_model]
-            log.debug(f"Upscaler unloaded: type={self.name} model={selected_model}")
-            devices.torch_gc(force=True)
+        cache_keys = [key for key, cached_model in self.models.items() if cached_model is model]
+        cache_uses = getattr(self, "_cache_uses", {})
+        uses = 0
+        for key in cache_keys:
+            uses = cache_uses.get(key, 0) + 1
+            cache_uses[key] = uses
+        self._cache_uses = cache_uses
+
+        recycle_interval = 32
+        recycle = shared.opts.upscaler_unload or uses >= recycle_interval
+        if recycle:
+            for key in cache_keys:
+                del self.models[key]
+                cache_uses.pop(key, None)
+            del model
+            reason = "setting" if shared.opts.upscaler_unload else "interval"
+            log.debug(f"Upscaler recycled: type={self.name} model={selected_model} reason={reason} uses={uses} cache={len(cache_keys)}")
+        else:
+            log.debug(f"Upscaler retained: type={self.name} model={selected_model} uses={uses}/{recycle_interval} cache={len(cache_keys)}")
+        devices.torch_gc(force=True)
         return img
 
     def load_model(self, path: str):
@@ -170,7 +186,9 @@ class UpscalerESRGAN(Upscaler):
         model = arch.RRDBNet(in_nc=in_nc, out_nc=out_nc, nf=nf, nb=nb, upscale=mscale, plus=plus)
         model.load_state_dict(state_dict)
         model.eval()
+        net_scale = mscale // {0: 1, 1: 4, 2: 2}[model.resrgan_scale]  # pixel_unshuffle input divides the upsampler scale
         model = compile_upscaler(model)
+        model.net_scale = net_scale
         self.models[info.local_data_path] = model
         return self.models[info.local_data_path]
 
@@ -192,8 +210,13 @@ def upscale_without_tiling(model, img):
     return Image.fromarray(output, 'RGB')
 
 
+WHOLE_IMAGE_MAX_PIXELS = 4_000_000  # output pixels; above this tiling keeps vram bounded
+
+
 def esrgan_upscale(model, img):
-    if shared.opts.upscaler_tile_size == 0:
+    scale = getattr(model, "net_scale", None)
+    fits = scale is not None and img.width * img.height * scale * scale <= WHOLE_IMAGE_MAX_PIXELS
+    if shared.opts.upscaler_tile_size == 0 or fits:
         return upscale_without_tiling(model, img)
 
     grid = split_grid(img, shared.opts.upscaler_tile_size, shared.opts.upscaler_tile_size, shared.opts.upscaler_tile_overlap)

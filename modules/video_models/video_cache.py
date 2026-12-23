@@ -1,6 +1,6 @@
 import diffusers
 from modules import shared
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 def apply_teacache_patch(cls):

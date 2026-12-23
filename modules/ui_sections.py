@@ -1,7 +1,8 @@
 import gradio as gr
-from modules import shared, modelloader, ui_symbols, ui_common, sd_samplers
-from modules.logger import log
-from modules.ui_components import ToolButton
+from modules import shared, modelloader, ui_common, sd_samplers
+from sdnext_rs import ui_symbols # Rust port; modules/ui_symbols.py removed
+from sdnext_rs.logger import log
+from sdnext_rs.ui_components import ToolButton
 from modules.caption import caption
 
 

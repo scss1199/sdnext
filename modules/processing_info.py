@@ -1,9 +1,9 @@
 import os
 from installer import git_commit
 from modules import shared, sd_samplers_common, sd_vae
-from modules.logger import log
-from modules.processing_class import StableDiffusionProcessing
-from modules.infotext import quote
+from sdnext_rs.logger import log
+from sdnext_rs.processing_class import StableDiffusionProcessing
+from sdnext_rs.infotext import quote
 
 
 args = {} # maintain history

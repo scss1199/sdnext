@@ -31,8 +31,8 @@ def get_options_info():
     """
     import re
     import gradio as gr
-    from modules.shared_legacy import LegacyOption
-    from modules.ui_components import DropdownEditable
+    from sdnext_rs.shared_legacy import LegacyOption
+    from sdnext_rs.ui_components import DropdownEditable
     component_map = {
         gr.Slider: "slider",
         gr.Checkbox: "switch",

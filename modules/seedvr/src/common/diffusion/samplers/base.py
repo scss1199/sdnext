@@ -24,7 +24,7 @@ from tqdm import tqdm
 
 from ..schedules.base import Schedule
 from ..timesteps.base import SamplingTimesteps
-from ..types import PredictionType, SamplingDirection
+from sdnext_rs.seedvr_types import PredictionType, SamplingDirection
 from ..utils import assert_schedule_timesteps_compatible
 
 

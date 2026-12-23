@@ -2,13 +2,13 @@
 # original: <https://github.com/microsoft/RAS>
 
 from modules import shared, processing
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 def apply(pipe, p: processing.StableDiffusionProcessing):
     if shared.sd_model_type != "sd3" or not shared.opts.ras_enable:
         return
-    from .ras_manager import MANAGER
+    from sdnext_rs.ras_manager import MANAGER
     from .ras_scheduler import RASFlowMatchEulerDiscreteScheduler
     from .ras_attention import RASJointAttnProcessor2_0
     from .ras_forward import ras_forward

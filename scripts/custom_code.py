@@ -1,7 +1,7 @@
 import copy
 import ast
 import gradio as gr
-from modules import scripts_manager
+from sdnext_rs import scripts_manager
 from modules.processing import Processed, get_processed
 from modules.shared import opts, cmd_opts, state # pylint: disable=unused-import
 

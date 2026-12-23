@@ -5,7 +5,7 @@ import torch
 import requests
 from PIL import Image
 from safetensors.torch import _tobytes
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 hf_decode_endpoints = {
@@ -48,7 +48,8 @@ dtypes = {
 
 
 def remote_decode(latents: torch.Tensor, width: int = 0, height: int = 0, model_type: str | None = None):
-    from modules import devices, shared, errors, modelloader
+    from modules import devices, shared, modelloader
+    from sdnext_rs import errors # Rust port; modules/errors.py removed
     tensors = []
     content = 0
     model_type = model_type or shared.sd_model_type
@@ -130,7 +131,8 @@ def remote_decode(latents: torch.Tensor, width: int = 0, height: int = 0, model_
 
 def remote_encode(images: list[Image.Image], model_type: str | None = None):
     from diffusers.utils import remote_utils
-    from modules import devices, shared, errors, modelloader
+    from modules import devices, shared, modelloader
+    from sdnext_rs import errors # Rust port; modules/errors.py removed
     if not shared.opts.remote_vae_encode:
         return images
     tensors = []

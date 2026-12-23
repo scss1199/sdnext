@@ -2,14 +2,17 @@ from __future__ import annotations
 import os
 import sys
 import gradio as gr
-from modules import paths, shared_items, devices, theme
-from modules.options import OptionInfo, options_section
-from modules.ui_components import DropdownEditable
+from modules import devices
+from sdnext_rs import theme # Rust port; modules/theme.py removed
+from sdnext_rs import shared_items # Rust port; modules/shared_items.py removed
+from sdnext_rs import paths # Rust port; modules/paths.py removed
+from sdnext_rs.options import OptionInfo, options_section
+from sdnext_rs.ui_components import DropdownEditable
 from modules.dml import memory_providers, default_memory_provider
 from modules.onnx_impl import execution_providers
-from modules.memstats import memory_stats
-from modules.shared_defaults import get_default_modes
-from modules.shared_items import sdnq_quant_modes, sdnq_matmul_modes
+from sdnext_rs.memstats import memory_stats
+from sdnext_rs import get_default_modes
+from sdnext_rs.shared_items import sdnq_quant_modes, sdnq_matmul_modes
 import modules.caption.openclip
 import modules.caption.vqa
 

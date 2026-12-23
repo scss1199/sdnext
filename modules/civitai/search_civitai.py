@@ -1,7 +1,7 @@
 import re
 import time
 from installer import log
-from modules.civitai.client_civitai import client
+from sdnext_rs.client_civitai import client
 from modules.civitai.models_civitai import CivitModel, CivitSearchResponse
 
 

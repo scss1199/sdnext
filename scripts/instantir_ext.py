@@ -2,8 +2,9 @@ import gradio as gr
 import torch
 import diffusers
 from huggingface_hub import hf_hub_download
-from modules import scripts_manager, processing, shared, sd_models, devices, ipadapter
-from modules.logger import log
+from modules import processing, shared, sd_models, devices, ipadapter
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs.logger import log
 
 
 class InstantIRScript(scripts_manager.Script):

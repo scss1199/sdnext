@@ -2,9 +2,10 @@ import os
 import copy
 import gradio as gr
 from PIL import Image
-from modules import shared, processing, scripts_manager, sd_samplers, images
-from modules.logger import log
-from modules.files_cache import list_files
+from modules import shared, processing, sd_samplers, images
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs.logger import log
+from sdnext_rs import list_files
 
 
 class I2IFolderScript(scripts_manager.Script):

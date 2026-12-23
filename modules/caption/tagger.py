@@ -2,7 +2,7 @@
 # Provides a common interface for the Booru Tags tab
 
 from modules import shared
-from modules.logger import log
+from sdnext_rs.logger import log
 
 DEEPBOORU_MODEL = "DeepBooru"
 

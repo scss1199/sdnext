@@ -8,9 +8,9 @@ from typing import Type, Tuple, List, Any, Dict, TYPE_CHECKING
 import torch
 import diffusers
 from installer import install
-from modules.logger import log
+from sdnext_rs.logger import log
 from modules import shared
-from modules.paths import sd_configs_path, models_path
+from sdnext_rs.paths import sd_configs_path, models_path
 from modules.sd_models import CheckpointInfo
 if TYPE_CHECKING:
     from modules.processing import StableDiffusionProcessing

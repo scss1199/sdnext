@@ -24,7 +24,7 @@ from torch.nn import functional as F
 
 #from ....models.dit_v2 import na
 
-from ..types import PredictionType
+from sdnext_rs.seedvr_types import PredictionType
 from ..utils import expand_dims
 from .base import Sampler, SamplerModelArgs
 

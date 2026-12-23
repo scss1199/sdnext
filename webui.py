@@ -10,29 +10,29 @@ import importlib
 import contextlib
 from threading import Thread
 from installer import git_commit, custom_excepthook, version
-from modules.logger import log
-from modules import timer
+from sdnext_rs.logger import log
+from sdnext_rs import timer # Rust port; modules/timer.py removed
 import modules.loader
-import modules.hashes
-import modules.paths
+import sdnext_rs
+import sdnext_rs.paths
 import modules.devices
-import modules.migrate
+import sdnext_rs.migrate # Rust port; modules/migrate.py removed
 from modules import shared
-from modules.call_queue import queue_lock, wrap_queued_call, wrap_gradio_gpu_call # pylint: disable=unused-import
+from sdnext_rs.call_queue import queue_lock, wrap_queued_call, wrap_gradio_gpu_call # pylint: disable=unused-import
 import modules.gr_tempdir
 import modules.modeldata
 import modules.extensions
 import modules.modelloader
 import modules.sd_checkpoint
 import modules.sd_samplers
-import modules.scripts_manager
-import modules.scripts
+import sdnext_rs.scripts_manager # Rust port; modules/scripts_manager.py removed
+import sdnext_rs.scripts # Rust port; modules/scripts.py removed
 import modules.sd_models
 import modules.sd_vae
 import modules.sd_unet
 import modules.sd_hijack
 import modules.model_te
-import modules.progress
+import sdnext_rs.progress # Rust port; modules/progress.py removed
 import modules.ui
 import modules.txt2img
 import modules.img2img
@@ -45,7 +45,7 @@ import modules.extra_networks
 import modules.ui_extra_networks
 import modules.textual_inversion
 import modules.script_callbacks
-import modules.api.middleware
+import sdnext_rs.api_middleware # Rust port; modules/api.middleware.py removed
 
 
 if not modules.loader.initialized:
@@ -77,7 +77,7 @@ def initialize():
     from concurrent.futures import ThreadPoolExecutor, as_completed
 
     modules.sd_checkpoint.init_metadata()
-    modules.hashes.init_cache()
+    sdnext_rs.init_cache()
 
     modules.sd_samplers.list_samplers()
     timer.startup.record("samplers")
@@ -122,8 +122,8 @@ def initialize():
     timer.startup.record("extensions")
 
     log.info('Load extensions')
-    t_timer, t_total = modules.scripts_manager.load_scripts()
-    modules.scripts.register_runners()
+    t_timer, t_total = sdnext_rs.scripts_manager.load_scripts()
+    sdnext_rs.scripts.register_runners()
     timer.startup.record("extensions")
     timer.startup.records["extensions"] = t_total # scripts can reset the time
     log.debug(f'Extensions init time: {t_timer.summary()}')
@@ -248,7 +248,7 @@ def start_common():
         log.info(f'Base path: data="{shared.cmd_opts.data_dir}"')
     if shared.cmd_opts.models_dir is not None and len(shared.cmd_opts.models_dir) > 0 and shared.cmd_opts.models_dir != 'models':
         log.info(f'Base path: models="{shared.cmd_opts.models_dir}"')
-    modules.paths.create_paths(shared.opts)
+    sdnext_rs.paths.create_paths(shared.opts)
     async_policy()
     initialize()
     if shared.cmd_opts.backend == 'original':
@@ -368,24 +368,24 @@ def start_ui():
         log.info(f'Enso URL: {local_url[:-1]}/enso') # pylint: disable=unsubscriptable-object
     # log.debug(f'Gradio functions: registered={len(shared.demo.fns)}')
     shared.demo.server.wants_restart = False
-    modules.api.middleware.setup_middleware(app, shared.cmd_opts)
+    sdnext_rs.api_middleware.setup_middleware(app, shared.cmd_opts)
 
     timer.startup.record("launch")
 
     shared.api = create_api(app)
     shared.api.register()
-    modules.progress.setup_progress_api()
+    sdnext_rs.progress.setup_progress_api()
     modules.ui_extra_networks.init_api()
     timer.startup.record("api")
 
     modules.script_callbacks.app_started_callback(shared.demo, app)
     timer.startup.record("app-started")
 
-    time_sorted = sorted(modules.scripts_manager.time_setup.items(), key=lambda x: x[1], reverse=True)
+    time_sorted = sorted(sdnext_rs.scripts_manager.time_setup.items(), key=lambda x: x[1], reverse=True)
     time_script = [f'{k}:{round(v,3)}' for (k,v) in time_sorted if v > 0.05]
-    time_total = sum(modules.scripts_manager.time_setup.values())
+    time_total = sum(sdnext_rs.scripts_manager.time_setup.values())
     log.debug(f'Scripts setup: time={time_total:.3f} {time_script}')
-    time_component = [f'{k}:{round(v,3)}' for (k,v) in modules.scripts_manager.time_component.items() if v > 0.005]
+    time_component = [f'{k}:{round(v,3)}' for (k,v) in sdnext_rs.scripts_manager.time_component.items() if v > 0.005]
     if len(time_component) > 0:
         log.debug(f'Scripts components: {time_component}')
     return app
@@ -409,10 +409,10 @@ def webui(restart=False):
             log.debug(f'Registered callbacks: {k}={len(v)} {[c.script for c in v]}')
     debug = log.trace if os.environ.get('SD_SCRIPT_DEBUG', None) is not None else lambda *args, **kwargs: None
     debug('Trace: SCRIPTS')
-    for m in modules.scripts_manager.scripts_data:
+    for m in sdnext_rs.scripts_manager.scripts_data:
         debug(f'  {m}')
     debug('Loaded postprocessing scripts:')
-    for m in modules.scripts_manager.postprocessing_scripts_data:
+    for m in sdnext_rs.scripts_manager.postprocessing_scripts_data:
         debug(f'  {m}')
     modules.script_callbacks.print_timers()
 

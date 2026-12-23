@@ -103,7 +103,7 @@ def parse_args():
 
 def main_args():
     # main server args
-    from modules.paths import data_path
+    from sdnext_rs.paths import data_path
     group_paths = parser.add_argument_group('Paths')
     add_core_args(group_paths)
     group_config = parser.add_argument_group('Configuration')
@@ -135,7 +135,7 @@ def main_args():
 
 def compatibility_args():
     # removed args are added here as hidden in fixed format for compatibility reasons
-    from modules.paths import data_path
+    from sdnext_rs.paths import data_path
     group_compat = parser.add_argument_group('Compatibility options')
     group_compat.add_argument('--backend', type=str, choices=['diffusers', 'original'], help=argparse.SUPPRESS)
     group_compat.add_argument("--allow-code", default=env_flag("SD_ALLOWCODE", False), action='store_true', help=argparse.SUPPRESS)
@@ -164,7 +164,7 @@ def compatibility_args():
 
 def settings_args(opts, args):
     # removed args are added here as hidden in fixed format for compatibility reasons
-    from modules.paths import data_path
+    from sdnext_rs.paths import data_path
     group_compat = parser.add_argument_group('Compatibility options')
     group_compat.add_argument("--allow-code", default=env_flag("SD_ALLOWCODE", False), action='store_true', help=argparse.SUPPRESS)
     group_compat.add_argument("--use-cpu", nargs='+', default=[], type=str.lower, help=argparse.SUPPRESS)

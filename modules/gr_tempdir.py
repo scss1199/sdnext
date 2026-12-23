@@ -3,8 +3,9 @@ import tempfile
 from collections import namedtuple
 from pathlib import Path
 from PIL import Image, PngImagePlugin
-from modules import shared, paths
-from modules.logger import log
+from modules import shared
+from sdnext_rs import paths # Rust port; modules/paths.py removed
+from sdnext_rs.logger import log
 
 
 Savedfile = namedtuple("Savedfile", ["name"])

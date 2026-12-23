@@ -320,7 +320,8 @@ def get_extensions_list():
 
 def post_pnginfo(req: models.ReqImageInfo):
     """Extract generation parameters from a PNG image's metadata. Returns raw info string and parsed parameters dict."""
-    from modules import images, script_callbacks, infotext
+    from modules import images, script_callbacks
+    from sdnext_rs import infotext # Rust port; modules/infotext.py removed
     if not req.image.strip():
         return models.ResImageInfo(info="")
     image = helpers.decode_base64_to_image(req.image.strip())

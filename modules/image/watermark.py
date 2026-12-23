@@ -2,7 +2,7 @@ import random
 import numpy as np
 from PIL import Image
 from modules import shared
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 def set_watermark(image, wm_text: str | None = None, wm_image: Image.Image | None = None):

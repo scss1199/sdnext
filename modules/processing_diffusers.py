@@ -4,12 +4,14 @@ import time
 import numpy as np
 import torch
 from PIL import Image
-from modules import shared, devices, processing, sd_models, errors, sd_hijack_hypertile, processing_vae, sd_models_compile, timer, modelstats, extra_networks, attention
-from modules.logger import log
+from modules import shared, devices, processing, sd_models, sd_hijack_hypertile, processing_vae, sd_models_compile, modelstats, extra_networks, attention
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs import timer # Rust port; modules/timer.py removed
+from sdnext_rs.logger import log
 from modules.processing_helpers import resize_hires, calculate_base_steps, calculate_hires_steps, calculate_refiner_steps, save_intermediate, update_sampler, is_txt2img, is_refiner_enabled, get_job_name
 from modules.processing_args import set_pipeline_args
 from modules.onnx_impl import preprocess_pipeline as preprocess_onnx_pipeline, check_parameters_changed as olive_check_parameters_changed
-from modules.lora import lora_common
+from sdnext_rs import lora_common
 from modules.image import convert
 
 
@@ -69,7 +71,9 @@ def restore_state(p: processing.StableDiffusionProcessing):
 
 
 def process_pre(p: processing.StableDiffusionProcessing):
-    from modules import ipadapter, sd_hijack_freeu, para_attention, teacache, hidiffusion, ras, pag, cfgzero, transformer_cache, token_merge, linfusion, cachedit
+    from modules import ipadapter, sd_hijack_freeu, teacache, hidiffusion, ras, pag, cfgzero, transformer_cache, token_merge, linfusion
+    from sdnext_rs import para_attention # Rust port; modules/para_attention.py removed
+    from sdnext_rs import cachedit # Rust port; modules/cachedit.py removed
     if shared.sd_model is None:
         log.warning('Processing modifiers: model not loaded')
         return
@@ -114,7 +118,8 @@ def process_pre(p: processing.StableDiffusionProcessing):
 
 
 def process_post(p: processing.StableDiffusionProcessing):
-    from modules import ipadapter, hidiffusion, ras, pag, cfgzero, token_merge, linfusion, cachedit
+    from modules import ipadapter, hidiffusion, ras, pag, cfgzero, token_merge, linfusion
+    from sdnext_rs import cachedit # Rust port; modules/cachedit.py removed
     log.info('Processing modifiers: unapply')
 
     try:

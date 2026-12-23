@@ -7,8 +7,9 @@ import torch
 import numpy as np
 import cv2
 from PIL import Image
-from modules import shared, devices, images, sd_models, sd_samplers, sd_vae, sd_hijack_hypertile, processing_vae, timer
-from modules.logger import log
+from modules import shared, devices, images, sd_models, sd_samplers, sd_vae, sd_hijack_hypertile, processing_vae
+from sdnext_rs import timer # Rust port; modules/timer.py removed
+from sdnext_rs.logger import log
 from modules.api import helpers
 
 

@@ -2,10 +2,12 @@ import os
 import inspect
 from typing import cast
 import gradio as gr
-from modules import errors, sd_models, sd_vae, extras, sd_samplers, ui_symbols, modelstats
-from modules.ui_components import ToolButton
+from modules import sd_models, sd_vae, extras, sd_samplers, modelstats
+from sdnext_rs import ui_symbols # Rust port; modules/ui_symbols.py removed
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.ui_components import ToolButton
 from modules.ui_common import create_refresh_button
-from modules.call_queue import wrap_gradio_gpu_call
+from sdnext_rs.call_queue import wrap_gradio_gpu_call
 from modules.shared import opts, log
 
 
@@ -156,7 +158,7 @@ def create_ui():
                 model_list_btn.click(fn=lambda: create_models_table(list(sd_models.checkpoints_list.values())), inputs=[], outputs=[model_table])
 
             with gr.Tab(label="Metadata", elem_id="models_metadata_tab"):
-                from modules.civitai.metadata_civitai import civit_search_metadata, civit_update_metadata
+                from sdnext_rs.metadata_civitai import civit_search_metadata, civit_update_metadata
                 with gr.Row():
                     gr.HTML('<h2>Fetch model preview metadata</h2><br>')
                 with gr.Row():
@@ -174,8 +176,8 @@ def create_ui():
 
             with gr.Tab(label="Merge", elem_id="models_merge_tab"):
                 from modules.merging import merge_methods
-                from modules.merging.merge_utils import BETA_METHODS, TRIPLE_METHODS, interpolate
-                from modules.merging.merge_presets import BLOCK_WEIGHTS_PRESETS, SDXL_BLOCK_WEIGHTS_PRESETS
+                from sdnext_rs.merge_utils import BETA_METHODS, TRIPLE_METHODS, interpolate
+                from sdnext_rs.merge_presets import BLOCK_WEIGHTS_PRESETS, SDXL_BLOCK_WEIGHTS_PRESETS
 
                 def sd_model_choices():
                     return ['None'] + sd_models.checkpoint_titles()
@@ -603,7 +605,7 @@ def create_ui():
                     if _civitai_loaded:
                         return [gr.update(), gr.update(), gr.update(), gr.update(), gr.update()]
                     _civitai_loaded = True
-                    from modules.civitai.client_civitai import client
+                    from sdnext_rs.client_civitai import client
                     options = client.discover_options()
                     type_choices = [''] + (options.get('types', []) or type_fallback[1:])
                     sort_choices = [''] + (options.get('sort', []) or sort_fallback[1:])

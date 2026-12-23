@@ -5,7 +5,7 @@ import json
 import piexif
 from PIL import Image, ExifTags
 from modules import sd_samplers
-from modules.logger import log
+from sdnext_rs.logger import log
 from modules.image.watermark import get_watermark
 
 

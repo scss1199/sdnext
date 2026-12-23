@@ -2,8 +2,10 @@ import os
 import sys
 import cv2
 from PIL import Image
-from modules.logger import log
-from modules import devices, shared, errors, processing, sd_models, sd_vae, scripts_manager, masking
+from sdnext_rs.logger import log
+from modules import devices, shared, processing, sd_models, sd_vae, masking
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs import errors # Rust port; modules/errors.py removed
 from modules.control import util # helper functions
 from modules.control import unit # control units
 from modules.control import processors # image preprocessors
@@ -14,11 +16,11 @@ from modules.control.units import lite # Kohya ControlLLLite
 from modules.control.units import t2iadapter # TencentARC T2I-Adapter
 from modules.control.units import reference # ControlNet-Reference
 from modules.control.processor import preprocess_image
-from modules.processing_class import StableDiffusionProcessingControl
+from sdnext_rs.processing_class import StableDiffusionProcessingControl
 from modules.ui_common import infotext_to_html
 from modules.api import script
 from modules.generation_parameters_copypaste import create_override_settings_dict
-from modules.paths import resolve_output_path
+from sdnext_rs.paths import resolve_output_path
 
 
 debug = os.environ.get('SD_CONTROL_DEBUG', None) is not None

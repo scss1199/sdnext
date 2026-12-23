@@ -1,8 +1,11 @@
 import os
 import gradio as gr
-from modules import sd_models, ui_common, ui_sections, ui_symbols, ui_video_vlm, call_queue
-from modules.logger import log
-from modules.ui_components import ToolButton
+from PIL import Image
+from modules import sd_models, ui_common, ui_sections, ui_video_vlm
+from sdnext_rs import call_queue # Rust port; modules/call_queue.py removed
+from sdnext_rs import ui_symbols # Rust port; modules/ui_symbols.py removed
+from sdnext_rs.logger import log
+from sdnext_rs.ui_components import ToolButton
 from modules.video_models import models_def, video_utils
 from modules.video_models import video_run
 

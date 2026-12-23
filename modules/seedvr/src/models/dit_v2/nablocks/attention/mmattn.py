@@ -19,7 +19,7 @@ from torch import nn
 from torch.nn import functional as F
 from torch.nn.modules.utils import _triple
 
-from .....common.cache import Cache
+from sdnext_rs.seedvr_cache import Cache
 from .....common.distributed.ops import gather_heads_scatter_seq, gather_seq_scatter_heads_qkv
 from .....common.half_precision_fixes import safe_pad_operation
 
@@ -28,7 +28,7 @@ from ...attention import FlashAttentionVarlen
 from ...mm import MMArg, MMModule
 from ...normalization import norm_layer_type
 from ...rope import get_na_rope
-from ...window import get_window_op
+from sdnext_rs.seedvr_window import get_window_op
 from itertools import chain
 
 

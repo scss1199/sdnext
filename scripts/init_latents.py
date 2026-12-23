@@ -1,5 +1,6 @@
-from modules.logger import log
-from modules import scripts_manager, processing, shared, devices
+from sdnext_rs.logger import log
+from modules import processing, shared, devices
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
 
 
 class InitLatentsScript(scripts_manager.Script):

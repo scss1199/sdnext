@@ -1,0 +1,13 @@
+[package]
+name = "fpcli"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "gif", "tiff", "webp"] }
+base64 = "0.22"
+serde_json = { version = "1", features = ["preserve_order"] }
+[profile.release]
+opt-level = 3
+lto = true
+
+[workspace]

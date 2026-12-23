@@ -1,7 +1,7 @@
 import platform
 from packaging import version
 import torch
-from modules.sd_hijack_utils import CondFunc
+from sdnext_rs.sd_hijack_utils import CondFunc
 
 
 cumsum_needs_int_fix = False

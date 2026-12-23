@@ -6,8 +6,11 @@ import html
 import re
 from datetime import datetime, timezone, timedelta
 import gradio as gr
-from modules import extensions, shared, paths, errors, ui_symbols, call_queue
-from modules.logger import log
+from modules import extensions, shared
+from sdnext_rs import call_queue # Rust port; modules/call_queue.py removed
+from sdnext_rs import ui_symbols # Rust port; modules/ui_symbols.py removed
+from sdnext_rs import paths, errors # Rust port; modules/paths.py, modules/errors.py removed
+from sdnext_rs.logger import log
 
 
 debug = log.debug if os.environ.get('SD_EXT_DEBUG', None) is not None else lambda *args, **kwargs: None

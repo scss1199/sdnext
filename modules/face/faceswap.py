@@ -4,7 +4,7 @@ import numpy as np
 import huggingface_hub as hf
 from PIL import Image
 from modules import processing, shared, devices
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 debug = log.trace if os.environ.get('SD_FACE_DEBUG', None) is not None else lambda *args, **kwargs: None

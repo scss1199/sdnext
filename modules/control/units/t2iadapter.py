@@ -3,9 +3,10 @@ import time
 from typing import Union
 import threading
 from diffusers import StableDiffusionPipeline, StableDiffusionXLPipeline, T2IAdapter, MultiAdapter, StableDiffusionAdapterPipeline, StableDiffusionXLAdapterPipeline # pylint: disable=unused-import
-from modules.logger import log
-from modules import errors, sd_models
-from modules.control.units import detect
+from sdnext_rs.logger import log
+from modules import sd_models
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs import control_detect as detect
 
 
 what = 'T2I-Adapter'

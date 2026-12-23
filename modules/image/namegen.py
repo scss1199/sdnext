@@ -7,8 +7,9 @@ import string
 import hashlib
 import datetime
 from pathlib import Path
-from modules import shared, errors
-from modules.logger import log
+from modules import shared
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 
 
 debug= os.environ.get('SD_NAMEGEN_DEBUG', None) is not None

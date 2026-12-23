@@ -26,7 +26,7 @@ import json
 import os
 
 from .easydict import EasyDict as edict
-from .arg_utils import infer_type
+from sdnext_rs.zoe_arg_utils import infer_type
 
 import pathlib
 import platform

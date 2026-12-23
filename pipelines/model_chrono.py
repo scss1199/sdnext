@@ -1,7 +1,8 @@
 import diffusers
 import transformers
-from modules import shared, devices, sd_models, model_quant, sd_hijack_te, sd_hijack_vae
-from modules.logger import log
+from modules import shared, devices, sd_models, model_quant, sd_hijack_vae
+from sdnext_rs import sd_hijack_te # Rust port; modules/sd_hijack_te.py removed
+from sdnext_rs.logger import log
 from pipelines import generic
 
 
@@ -34,7 +35,7 @@ def load_chrono(checkpoint_info, diffusers_load_config=None):
         )
     except Exception as e:
         import os
-        from modules import errors
+        from sdnext_rs import errors # Rust port; dangling import of deleted modules/*.py fixed
         errors.display(e, 'Chrono')
         os._exit(1)
     pipe.postprocess = postprocess

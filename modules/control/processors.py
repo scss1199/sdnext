@@ -2,8 +2,8 @@ import os
 import time
 import numpy as np
 from PIL import Image
-from modules.logger import log
-from modules.errors import display
+from sdnext_rs.logger import log
+from sdnext_rs.errors import display
 from modules import devices, images
 
 

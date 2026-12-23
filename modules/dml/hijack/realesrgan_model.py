@@ -1,7 +1,7 @@
 import math
 import torch
 from modules.postprocess.realesrgan_model_arch import RealESRGANer
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 # DML Solution: Some of contents of output tensor turn to 0 after Extended Slices. Move it to cpu.

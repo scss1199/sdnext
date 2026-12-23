@@ -1,8 +1,9 @@
 import time
 import torch
 from PIL import Image
-from modules import devices, shared, sd_models, timer, extra_networks
-from modules.logger import log
+from modules import devices, shared, sd_models, extra_networks
+from sdnext_rs import timer # Rust port; modules/timer.py removed
+from sdnext_rs.logger import log
 
 
 loaded_model: str = None

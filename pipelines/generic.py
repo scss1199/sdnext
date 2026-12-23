@@ -3,8 +3,9 @@ import sys
 import json
 import diffusers
 import transformers
-from modules import shared, devices, errors, sd_models, model_quant
-from modules.logger import log
+from modules import shared, devices, sd_models, model_quant
+from sdnext_rs import errors # Rust port; dangling import of deleted modules/*.py fixed
+from sdnext_rs.logger import log
 
 
 debug = os.environ.get('SD_LOAD_DEBUG', None) is not None

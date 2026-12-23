@@ -6,7 +6,7 @@ from diffusers.models.autoencoders.vae import EncoderOutput, DecoderOutput
 from diffusers.configuration_utils import ConfigMixin, register_to_config
 
 from modules import shared, devices
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 repo_id = "fal/FLUX.2-Tiny-AutoEncoder"

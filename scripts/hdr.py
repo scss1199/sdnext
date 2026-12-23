@@ -3,8 +3,9 @@ import cv2
 import numpy as np
 import gradio as gr
 from PIL import Image
-from modules import images, processing, shared, scripts_manager
-from modules.logger import log
+from modules import images, processing, shared
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs.logger import log
 from modules.processing import get_processed
 from modules.shared import opts, state
 

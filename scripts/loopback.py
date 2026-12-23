@@ -2,7 +2,8 @@ import math
 import random
 
 import gradio as gr
-from modules import images, processing, scripts_manager
+from modules import images, processing
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
 from modules.processing import Processed
 from modules.shared import opts, state, log
 

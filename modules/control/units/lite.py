@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 from diffusers import StableDiffusionPipeline, StableDiffusionXLPipeline
 from modules.shared import log, opts, listdir
-from modules import errors
+from sdnext_rs import errors # Rust port; modules/errors.py removed
 from modules.control.units.lite_model import ControlNetLLLite
 
 

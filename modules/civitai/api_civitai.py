@@ -6,7 +6,7 @@ options discovery, metadata scanning, and user data (bookmarks/bans/history).
 
 import os
 from starlette.responses import JSONResponse
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 # ---------------------------------------------------------------------------
@@ -95,8 +95,8 @@ def get_search(
     token: str | None = None,
 ):
     """Search CivitAI models with pagination."""
-    from modules.civitai.client_civitai import client
-    from modules.civitai.userdata_civitai import search_history
+    from sdnext_rs.client_civitai import client
+    from sdnext_rs.civitai_userdata import search_history
     bm_list = [b.strip() for b in base_models.split(',') if b.strip()] if base_models else None
     response = client.search_models(
         query=query, tag=tag, types=types, sort=sort, period=period,
@@ -112,7 +112,7 @@ def get_search(
 
 def get_model(model_id: int, token: str | None = None):
     """Get a single model by ID (fresh fetch)."""
-    from modules.civitai.client_civitai import client
+    from sdnext_rs.client_civitai import client
     model = client.get_model(model_id, token=token)
     if model is None:
         return JSONResponse(content={"error": "model not found"}, status_code=404)
@@ -121,7 +121,7 @@ def get_model(model_id: int, token: str | None = None):
 
 def get_version(version_id: int, token: str | None = None):
     """Get a single version by ID."""
-    from modules.civitai.client_civitai import client
+    from sdnext_rs.client_civitai import client
     version = client.get_version(version_id, token=token)
     if version is None:
         return JSONResponse(content={"error": "version not found"}, status_code=404)
@@ -130,7 +130,7 @@ def get_version(version_id: int, token: str | None = None):
 
 def get_version_by_hash(hash_str: str, token: str | None = None):
     """Look up a version by file hash."""
-    from modules.civitai.client_civitai import client
+    from sdnext_rs.client_civitai import client
     version = client.get_version_by_hash(hash_str, token=token)
     if version is None:
         return JSONResponse(content={"error": "version not found"}, status_code=404)
@@ -139,31 +139,31 @@ def get_version_by_hash(hash_str: str, token: str | None = None):
 
 def get_options():
     """Get valid types, sort, period, base_models from CivitAI API discovery."""
-    from modules.civitai.client_civitai import client
+    from sdnext_rs.client_civitai import client
     return client.discover_options()
 
 
 def get_tags(query: str = '', limit: int = 20, page: int = 1):
     """Search CivitAI tags."""
-    from modules.civitai.client_civitai import client
+    from sdnext_rs.client_civitai import client
     return client.get_tags(query=query, limit=limit, page=page).dict(by_alias=True)
 
 
 def get_creators(query: str = '', limit: int = 20, page: int = 1):
     """Search CivitAI creators."""
-    from modules.civitai.client_civitai import client
+    from sdnext_rs.client_civitai import client
     return client.get_creators(query=query, limit=limit, page=page).dict(by_alias=True)
 
 
 def get_images(model_id: int | None = None, model_version_id: int | None = None, limit: int = 20):
     """Get images with generation metadata from CivitAI."""
-    from modules.civitai.client_civitai import client
+    from sdnext_rs.client_civitai import client
     return {"items": client.get_images_raw(model_id=model_id, model_version_id=model_version_id, limit=limit)}
 
 
 def get_me(token: str | None = None):
     """Get authenticated CivitAI user profile."""
-    from modules.civitai.client_civitai import client
+    from sdnext_rs.client_civitai import client
     profile = client.get_me(token=token)
     if profile is None:
         return JSONResponse(content={"error": "not authenticated"}, status_code=401)
@@ -201,9 +201,9 @@ def post_download(request: dict):
         ))
     else:
         if not os.path.isabs(folder):
-            from modules import paths
+            from sdnext_rs import paths # Rust port; modules/paths.py removed
             folder = os.path.join(paths.models_path, folder)
-        from modules import paths as _paths
+        from sdnext_rs import paths as _paths # Rust port; modules/paths.py removed
         if not os.path.realpath(folder).startswith(os.path.realpath(_paths.models_path)):
             return JSONResponse(content={"error": "path outside models directory"}, status_code=400)
     item = download_manager.enqueue(
@@ -259,7 +259,7 @@ def post_settings(request: dict):
     discard_hash_mismatch = request.get('discard_hash_mismatch')
     if token is not None:
         if token.strip():
-            from modules.civitai.client_civitai import client
+            from sdnext_rs.client_civitai import client
             user = client.validate_token(token.strip())
             if user is None:
                 return JSONResponse(content={"error": "Invalid API token"}, status_code=400)
@@ -302,7 +302,7 @@ def get_resolve_path(
 
 def post_metadata_scan(request: dict | None = None):
     """Scan local models for CivitAI metadata. Optional ``page`` filters by network type (e.g. 'lora', 'model')."""
-    from modules.civitai import metadata_civitai
+    from sdnext_rs import metadata_civitai
     page = (request or {}).get('page', None)
     results = []
     for batch in metadata_civitai.civit_search_metadata(title=page, raw=True):
@@ -313,7 +313,7 @@ def post_metadata_scan(request: dict | None = None):
 
 def post_metadata_update():
     """Update local metadata from CivitAI."""
-    from modules.civitai import metadata_civitai
+    from sdnext_rs import metadata_civitai
     items = []
     for batch in metadata_civitai.civit_update_metadata(raw=True):
         if isinstance(batch, list):
@@ -337,12 +337,12 @@ def post_metadata_update():
 # ---------------------------------------------------------------------------
 
 def get_bookmarks():
-    from modules.civitai.userdata_civitai import bookmarks
+    from sdnext_rs.civitai_userdata import bookmarks
     return {"bookmarks": [{"name": n} for n in bookmarks.list()]}
 
 
 def post_bookmark(request: dict):
-    from modules.civitai.userdata_civitai import bookmarks
+    from sdnext_rs.civitai_userdata import bookmarks
     name = request.get('name', '')
     if not name:
         return JSONResponse(content={"error": "name is required"}, status_code=400)
@@ -351,7 +351,7 @@ def post_bookmark(request: dict):
 
 
 def delete_bookmark(name: str):
-    from modules.civitai.userdata_civitai import bookmarks
+    from sdnext_rs.civitai_userdata import bookmarks
     removed = bookmarks.remove(name)
     if not removed:
         return JSONResponse(content={"error": "not found"}, status_code=404)
@@ -363,12 +363,12 @@ def delete_bookmark(name: str):
 # ---------------------------------------------------------------------------
 
 def get_banned():
-    from modules.civitai.userdata_civitai import banned
+    from sdnext_rs.civitai_userdata import banned
     return {"banned": [{"name": n} for n in banned.list()]}
 
 
 def post_banned(request: dict):
-    from modules.civitai.userdata_civitai import banned
+    from sdnext_rs.civitai_userdata import banned
     name = request.get('name', '')
     if not name:
         return JSONResponse(content={"error": "name is required"}, status_code=400)
@@ -377,7 +377,7 @@ def post_banned(request: dict):
 
 
 def delete_banned(name: str):
-    from modules.civitai.userdata_civitai import banned
+    from sdnext_rs.civitai_userdata import banned
     removed = banned.remove(name)
     if not removed:
         return JSONResponse(content={"error": "not found"}, status_code=404)
@@ -389,12 +389,12 @@ def delete_banned(name: str):
 # ---------------------------------------------------------------------------
 
 def get_history(search_type: str | None = None):
-    from modules.civitai.userdata_civitai import search_history
+    from sdnext_rs.civitai_userdata import search_history
     return {"history": search_history.list(search_type)}
 
 
 def delete_history():
-    from modules.civitai.userdata_civitai import search_history
+    from sdnext_rs.civitai_userdata import search_history
     search_history.clear()
     return {"success": True}
 
@@ -413,7 +413,8 @@ def buildsidecar_index():
         return sidecar_index
     sidecar_index = {}
     import glob
-    from modules import shared, paths
+    from modules import shared
+    from sdnext_rs import paths # Rust port; modules/paths.py removed
     model_exts = ('.safetensors', '.ckpt', '.pt', '.pth', '.bin')
     dirs = [
         (getattr(shared.cmd_opts, 'lora_dir', None) or os.path.join(paths.models_path, 'Lora'), 'lora'),
@@ -424,7 +425,7 @@ def buildsidecar_index():
             continue
         for json_path in glob.glob(os.path.join(model_dir, '**', '*.json'), recursive=True):
             try:
-                from modules.json_helpers import readfile
+                from sdnext_rs import readfile
                 data = readfile(json_path, silent=True, as_type="dict")
                 if not isinstance(data, dict) or 'modelVersions' not in data:
                     continue
@@ -471,7 +472,7 @@ def invalidatesidecar_index():
 
 def post_check_local(request: dict):
     """Check which SHA256 hashes correspond to locally downloaded files."""
-    from modules import hashes as hash_module
+    import sdnext_rs as hash_module
     input_hashes = request.get('hashes', [])
     if not input_hashes:
         return {"found": {}}
@@ -545,7 +546,7 @@ def legacy_get_civitai(
     from modules.civitai import search_civitai
     if model_id is not None:
         # Legacy model_id lookup used the global cache; now we fetch fresh
-        from modules.civitai.client_civitai import client
+        from sdnext_rs.client_civitai import client
         model = client.get_model(model_id, token=token)
         if model is None:
             return JSONResponse(content=[], status_code=200)
@@ -561,7 +562,7 @@ def legacy_get_civitai(
 
 def legacy_post_civitai(page: str | None = None):
     """Legacy POST /sdapi/v1/civitai — scan metadata."""
-    from modules.civitai import metadata_civitai
+    from sdnext_rs import metadata_civitai
     result = []
     for r in metadata_civitai.civit_search_metadata(title=page, raw=True):
         result = r

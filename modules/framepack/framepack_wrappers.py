@@ -5,10 +5,14 @@ import numpy as np
 import torch
 import gradio as gr
 from PIL import Image
-from modules import shared, processing, timer, paths, extra_networks, progress, ui_video_vlm, call_queue
-from modules.logger import log
+from modules import shared, processing, extra_networks, ui_video_vlm
+from sdnext_rs import progress # Rust port; modules/progress.py removed
+from sdnext_rs import call_queue # Rust port; modules/call_queue.py removed
+from sdnext_rs import paths # Rust port; modules/paths.py removed
+from sdnext_rs import timer # Rust port; modules/timer.py removed
+from sdnext_rs.logger import log
 from modules.video_models.video_utils import check_av
-from modules.framepack import framepack_install # pylint: disable=wrong-import-order
+from sdnext_rs import framepack_install # pylint: disable=wrong-import-order
 from modules.framepack import framepack_load # pylint: disable=wrong-import-order
 from modules.framepack import framepack_worker # pylint: disable=wrong-import-order
 from modules.framepack import framepack_hijack # pylint: disable=wrong-import-order
@@ -140,7 +144,7 @@ def run_framepack(task_id, _ui_state, init_image, end_image, start_weight, end_w
             return
 
         yield gr.update(), gr.update(), 'Generate starting...'
-        from modules.framepack.pipeline.thread_utils import AsyncStream, async_run
+        from sdnext_rs.framepack_thread_utils import AsyncStream, async_run
         framepack_worker.stream = AsyncStream()
 
         if seed is None or seed == '' or seed == -1:

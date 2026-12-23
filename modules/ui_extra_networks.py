@@ -16,9 +16,14 @@ from collections import OrderedDict
 import gradio as gr
 from PIL import Image
 from starlette.responses import FileResponse, JSONResponse
-from modules import paths, shared, files_cache, errors, infotext, ui_symbols, ui_components, modelstats
-from modules.logger import log
-from modules.json_helpers import writefile
+from modules import shared, modelstats
+from sdnext_rs import ui_components # Rust port; modules/ui_components.py removed
+from sdnext_rs import infotext # Rust port; modules/infotext.py removed
+from sdnext_rs import ui_symbols # Rust port; modules/ui_symbols.py removed
+from sdnext_rs import paths, errors # Rust port; modules/paths.py, modules/errors.py removed
+import sdnext_rs as files_cache # Rust port; modules/files_cache.py removed
+from sdnext_rs.logger import log
+from sdnext_rs import writefile
 
 
 allowed_dirs = []
@@ -574,23 +579,23 @@ def register_pages():
     debug('EN register-pages')
     shared.extra_networks.clear()
     allowed_dirs.clear()
-    from modules.ui_extra_networks_checkpoints import ExtraNetworksPageCheckpoints
+    from sdnext_rs.ui_extra_networks_checkpoints import ExtraNetworksPageCheckpoints
     register_page(ExtraNetworksPageCheckpoints())
-    from modules.ui_extra_networks_vae import ExtraNetworksPageVAEs
+    from sdnext_rs.ui_extra_networks_vae import ExtraNetworksPageVAEs
     register_page(ExtraNetworksPageVAEs())
-    from modules.ui_extra_networks_styles import ExtraNetworksPageStyles
+    from sdnext_rs.ui_extra_networks_styles import ExtraNetworksPageStyles
     register_page(ExtraNetworksPageStyles())
-    from modules.ui_extra_networks_lora import ExtraNetworksPageLora
+    from sdnext_rs.ui_extra_networks_lora import ExtraNetworksPageLora
     register_page(ExtraNetworksPageLora())
-    from modules.ui_extra_networks_wildcards import ExtraNetworksPageWildcards
+    from sdnext_rs.ui_extra_networks_wildcards import ExtraNetworksPageWildcards
     register_page(ExtraNetworksPageWildcards())
-    from modules.ui_extra_networks_unet import ExtraNetworksPageUNets
+    from sdnext_rs.ui_extra_networks_unet import ExtraNetworksPageUNets
     register_page(ExtraNetworksPageUNets())
     if shared.opts.latent_history > 0:
-        from modules.ui_extra_networks_history import ExtraNetworksPageHistory
+        from sdnext_rs.ui_extra_networks_history import ExtraNetworksPageHistory
         register_page(ExtraNetworksPageHistory())
     if shared.opts.diffusers_enable_embed:
-        from modules.ui_extra_networks_textual_inversion import ExtraNetworksPageTextualInversion
+        from sdnext_rs.ui_extra_networks_textual_inversion import ExtraNetworksPageTextualInversion
         register_page(ExtraNetworksPageTextualInversion())
 
 
@@ -1037,7 +1042,7 @@ def create_ui(container, button_parent, tabname, skip_indexing = False):
         return pages
 
     def ui_scan_click(title):
-        from modules.civitai.metadata_civitai import civit_search_metadata
+        from sdnext_rs.metadata_civitai import civit_search_metadata
         for _generator in civit_search_metadata(title): # need to read generator output so python does not optimize function away
             pass
         return ui_refresh_click(title)

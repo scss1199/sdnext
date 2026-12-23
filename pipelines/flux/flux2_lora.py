@@ -12,9 +12,9 @@ import os
 import time
 import torch
 from modules import shared, sd_models
-from modules.logger import log
+from sdnext_rs.logger import log
 from modules.lora import network, network_lokr, network_lora, lora_convert
-from modules.lora import lora_common as l
+from sdnext_rs import lora_common as l
 
 
 BARE_FLUX_PREFIXES = ("single_blocks.", "double_blocks.", "img_in.", "txt_in.",

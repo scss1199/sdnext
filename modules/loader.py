@@ -7,8 +7,9 @@ import types
 import logging
 import warnings
 import urllib3
-from modules import timer, errors
-from modules.logger import log
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs import timer # Rust port; modules/timer.py removed
+from sdnext_rs.logger import log
 
 
 initialized = False

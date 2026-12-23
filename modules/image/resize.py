@@ -4,7 +4,7 @@ import numpy as np
 import torch
 from PIL import Image
 from modules import shared, upscaler
-from modules.logger import log
+from sdnext_rs.logger import log
 from modules.image import sharpfin
 
 

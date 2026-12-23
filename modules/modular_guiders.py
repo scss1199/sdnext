@@ -1,6 +1,7 @@
 import diffusers
-from modules import shared, errors, processing
-from modules.logger import log
+from modules import shared, processing
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
 
 
 # ['Default', 'CFG', 'Zero', 'PAG', 'APG', 'SLG', 'SEG', 'TCFG', 'FDG']

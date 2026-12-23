@@ -3,9 +3,10 @@ import time
 import threading
 from typing import Union
 from diffusers import StableDiffusionPipeline, StableDiffusionXLPipeline, FluxPipeline, StableDiffusion3Pipeline, ControlNetModel
-from modules.control.units import detect
+from sdnext_rs import control_detect as detect
 from modules.shared import log, opts, cmd_opts, state, listdir
-from modules import errors, sd_models, devices, model_quant
+from modules import sd_models, devices, model_quant
+from sdnext_rs import errors # Rust port; modules/errors.py removed
 from modules.processing import StableDiffusionProcessingControl
 
 

@@ -1,4 +1,4 @@
-from modules.logger import log
+from sdnext_rs.logger import log
 from .teacache_flux import teacache_flux_forward
 from .teacache_hidream import teacache_hidream_forward
 from .teacache_lumina2 import teacache_lumina2_forward

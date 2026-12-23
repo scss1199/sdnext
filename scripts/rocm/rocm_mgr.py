@@ -5,8 +5,8 @@ from pathlib import Path
 from typing import Dict, Optional
 
 import installer
-from modules.logger import log
-from modules.json_helpers import readfile, writefile
+from sdnext_rs.logger import log
+from sdnext_rs import readfile, writefile
 from modules.shared import opts
 
 from scripts.rocm.rocm_vars import ROCM_ENV_VARS  # pylint: disable=no-name-in-module
@@ -111,7 +111,7 @@ def _get_venv() -> str:
 
 
 def _get_root() -> str:
-    from modules.paths import script_path  # pylint: disable=import-outside-toplevel
+    from sdnext_rs.paths import script_path  # pylint: disable=import-outside-toplevel
     return str(script_path)
 
 

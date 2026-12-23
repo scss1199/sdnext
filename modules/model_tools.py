@@ -3,7 +3,7 @@ import diffusers
 import transformers
 import safetensors.torch
 from modules import shared, devices, model_quant
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 def remove_entries_after_depth(d, depth, current_depth=0):

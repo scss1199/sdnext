@@ -1,7 +1,7 @@
 import io
 import os
 from modules import shared
-from modules.logger import log
+from sdnext_rs.logger import log
 
 debug_enabled = os.environ.get('SD_CAPTION_DEBUG', None) is not None
 debug_log = log.trace if debug_enabled else lambda *args, **kwargs: None

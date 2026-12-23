@@ -11,11 +11,13 @@ import gradio as gr
 from scripts.xyz.xyz_grid_shared import str_permutations, list_to_csv_string, restore_comma, re_range, re_plain_comma # pylint: disable=no-name-in-module
 from scripts.xyz.xyz_grid_classes import axis_options, AxisOption, SharedSettingsStackHelper # pylint: disable=no-name-in-module
 from scripts.xyz.xyz_grid_draw import draw_xyz_grid # pylint: disable=no-name-in-module
-from modules import shared, errors, scripts_manager, images, video, processing
-from modules.ui_components import ToolButton
+from modules import shared, images, video, processing
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.ui_components import ToolButton
 from modules.ui_sections import create_video_inputs
-import modules.ui_symbols as symbols
-from modules.logger import log
+from sdnext_rs import ui_symbols as symbols
+from sdnext_rs.logger import log
 
 
 active = False

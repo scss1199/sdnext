@@ -127,7 +127,8 @@ def load_with_extra(filename, extra_handler=None, *args, **kwargs): # pylint: di
     definitely unsafe.
     """
 
-    from modules import shared, errors
+    from modules import shared
+    from sdnext_rs import errors # Rust port; modules/errors.py removed
 
     try:
         if not shared.cmd_opts.disable_safe_unpickle:

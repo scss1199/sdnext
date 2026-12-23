@@ -3,7 +3,7 @@ from copy import copy
 from PIL import Image
 from modules.image.grid import GridAnnotation
 from modules import shared, images, processing
-from modules.logger import log
+from sdnext_rs.logger import log
 from modules.image.util import draw_text
 
 

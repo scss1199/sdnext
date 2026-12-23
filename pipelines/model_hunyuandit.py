@@ -1,7 +1,7 @@
 import transformers
 import diffusers
 from modules import shared, sd_models, devices, model_quant
-from modules.logger import log
+from sdnext_rs.logger import log
 from pipelines import generic
 
 

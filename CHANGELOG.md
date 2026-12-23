@@ -1814,7 +1814,7 @@ And if you're a ROCm user, this release brings much faster compile times on Linu
     - ModernUI: support for FramePack tab  
   - **API**  
     - add `/sdapi/v1/framepack` endpoint with full support for FramePack including all optional settings  
-      see example: `sd-extension-framepack/create-video.py`  
+      see example: `rust/fpcli` (Rust CLI, build with cargo; create-video.py removed)  
     - add `/sdapi/v1/checkpoint` endpoint to get info on currently loaded model/checkpoint  
       see example: `cli/api-checkpoint.py`  
     - add `/sdapi/v1/prompt-enhance` endpoint to enhance prompt using LLM  

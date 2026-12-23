@@ -1,7 +1,9 @@
 import time
-from modules import shared, errors
-from modules.logger import log
-from modules.lora import lora_load, lora_common
+from modules import shared
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
+from modules.lora import lora_load
+from sdnext_rs import lora_common # Rust port; modules/lora.lora_common.py removed
 
 
 previously_loaded = [] # we maintain private state here

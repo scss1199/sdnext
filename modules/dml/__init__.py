@@ -2,8 +2,8 @@ import platform
 from typing import NamedTuple, Optional
 from collections.abc import Callable
 import torch
-from modules.errors import log
-from modules.sd_hijack_utils import CondFunc
+from sdnext_rs.errors import log
+from sdnext_rs.sd_hijack_utils import CondFunc
 
 
 memory_providers = ["None", "atiadlxx (AMD only)"]
@@ -19,7 +19,7 @@ def _set_memory_provider():
     from modules.shared import opts, cmd_opts
     if opts.directml_memory_provider == "Performance Counter":
         from .backend import pdh_mem_get_info
-        from .memory import MemoryProvider
+        from sdnext_rs.dml_memory import MemoryProvider
         torch.dml.mem_get_info = pdh_mem_get_info
         if torch.dml.memory_provider is not None:
             del torch.dml.memory_provider

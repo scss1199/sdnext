@@ -4,7 +4,7 @@ from random import shuffle
 from typing import NamedTuple
 import torch
 from scipy.optimize import linear_sum_assignment
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 SPECIAL_KEYS = [

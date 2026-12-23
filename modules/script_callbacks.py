@@ -5,8 +5,8 @@ from collections import namedtuple
 from typing import Any
 from fastapi import FastAPI
 from gradio import Blocks
-import modules.errors as errors
-from modules.logger import log
+import sdnext_rs.errors as errors
+from sdnext_rs.logger import log
 
 
 def report_exception(e, c, job):

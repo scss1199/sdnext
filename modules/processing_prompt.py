@@ -1,7 +1,9 @@
 import os
 import torch
-from modules import shared, errors, timer, prompt_parser_diffusers
-from modules.logger import log
+from modules import shared, prompt_parser_diffusers
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs import timer # Rust port; modules/timer.py removed
+from sdnext_rs.logger import log
 
 
 debug_enabled = os.environ.get('SD_PROMPT_DEBUG', None) is not None

@@ -1,9 +1,11 @@
 from threading import Lock
 from fastapi.responses import JSONResponse
-from modules import errors, shared, scripts_manager, ui
+from modules import shared, ui
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs import errors # Rust port; modules/errors.py removed
 from modules.api import models, script, helpers
 from modules.processing import StableDiffusionProcessingTxt2Img, StableDiffusionProcessingImg2Img, process_images
-from modules.paths import resolve_output_path
+from sdnext_rs.paths import resolve_output_path
 
 
 errors.install()

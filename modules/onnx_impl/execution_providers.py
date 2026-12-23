@@ -1,6 +1,6 @@
 import sys
 from enum import Enum
-from modules.logger import log
+from sdnext_rs.logger import log
 from modules import devices
 
 

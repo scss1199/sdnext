@@ -12,9 +12,10 @@ import os
 import sys
 import importlib
 from transformers import AutoModelForCausalLM
-from modules import shared, devices, paths, sd_models
+from modules import shared, devices, sd_models
+from sdnext_rs import paths # Rust port; modules/paths.py removed
 from modules.sd_offload_aux import register_aux, deregister_aux, move_aux_to_gpu, offload_aux
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 # model_path = "deepseek-ai/deepseek-vl2-small"

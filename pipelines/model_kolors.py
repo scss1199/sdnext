@@ -1,7 +1,8 @@
 import torch
 import diffusers
-from modules import shared, devices, sd_models, sd_hijack_te
-from modules.logger import log
+from modules import shared, devices, sd_models
+from sdnext_rs import sd_hijack_te # Rust port; modules/sd_hijack_te.py removed
+from sdnext_rs.logger import log
 
 
 def load_kolors(checkpoint_info, diffusers_load_config=None):

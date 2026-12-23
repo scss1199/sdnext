@@ -2,8 +2,9 @@ import os
 import gradio as gr
 import diffusers
 from safetensors.torch import load_file
-from modules import scripts_manager, processing, shared, devices, sd_models
-from modules.logger import log
+from modules import processing, shared, devices, sd_models
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs.logger import log
 
 
 # config
@@ -132,7 +133,7 @@ def set_adapter(adapter_name: str = 'None'):
         motion_adapter = None
         loaded_adapter = None
         log.error(f'AnimateDiff load error: adapter="{adapter_name}" {e}')
-        from modules import errors
+        from sdnext_rs import errors # Rust port; modules/errors.py removed
         errors.display('e', 'AnimateDiff')
 
 

@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from modules import script_callbacks, shared
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 class Grid(NamedTuple):

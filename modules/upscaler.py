@@ -4,8 +4,9 @@ import os
 from abc import abstractmethod
 from typing import TYPE_CHECKING
 from PIL import Image
-from modules import modelloader, shared, paths
-from modules.logger import log
+from modules import modelloader, shared
+from sdnext_rs import paths # Rust port; modules/paths.py removed
+from sdnext_rs.logger import log
 
 
 if TYPE_CHECKING:

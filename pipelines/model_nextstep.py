@@ -1,6 +1,6 @@
 # import transformers
 from modules import shared, devices, sd_models, model_quant # pylint: disable=unused-import
-from modules.logger import log
+from sdnext_rs.logger import log
 from pipelines import generic # pylint: disable=unused-import
 
 

@@ -3,9 +3,11 @@ from secrets import compare_digest
 from fastapi import FastAPI, APIRouter, Depends, Request
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from fastapi.exceptions import HTTPException
-from modules import errors, shared
-from modules.logger import log
-from modules.api import models, endpoints, script, helpers, server, generate, process, control, docs, gpu
+from modules import shared
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs.logger import log
+from modules.api import models, endpoints, script, helpers, server, generate, process, control, gpu
+from sdnext_rs import api_docs as docs # Rust port; modules/api.docs.py removed
 
 
 errors.install()

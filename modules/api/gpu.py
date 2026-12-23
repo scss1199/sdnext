@@ -1,5 +1,5 @@
 import torch
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 device = None
@@ -26,13 +26,13 @@ def get_gpu_smi():
             device = ''
     # per vendor modules
     if 'nvidia' in device.lower():
-        from modules.api import nvml
+        from sdnext_rs import nvml
         return nvml.get_nvml()
     elif 'amd' in device.lower():
-        from modules.api import rocm_smi
+        from sdnext_rs import rocm_smi
         return rocm_smi.get_rocm_smi()
     elif 'arc' in device.lower():
-        from modules.api import xpu_smi
+        from sdnext_rs import xpu_smi
         return xpu_smi.get_xpu_smi()
     return []
 

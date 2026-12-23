@@ -1,6 +1,6 @@
 import math
 import torch
-from modules.logger import log
+from sdnext_rs.logger import log
 from modules import shared, devices
 
 # based on <https://github.com/ljleb/sd-webui-freeu/blob/main/lib_free_u/unet.py>

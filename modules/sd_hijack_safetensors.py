@@ -1,8 +1,8 @@
 import safetensors.torch
 import transformers
 from installer import install
-from modules.logger import log
-from modules import errors
+from sdnext_rs.logger import log
+from sdnext_rs import errors # Rust port; modules/errors.py removed
 
 
 orig_load_file = safetensors.torch.load_file

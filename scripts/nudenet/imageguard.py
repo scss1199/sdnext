@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from modules.logger import log
+from sdnext_rs.logger import log
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -104,7 +104,8 @@ def image_guard(image, policy:str | None=None):
     global model, processor # pylint: disable=global-statement
     import json
     from installer import install
-    from modules import shared, devices, errors
+    from modules import shared, devices
+    from sdnext_rs import errors # Rust port; modules/errors.py removed
     try:
         if model is None:
             install('flash-attn')

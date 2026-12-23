@@ -6,7 +6,7 @@ Extracted from: seedvr2.py (lines 373-405, 607-626, 1016-1044)
 """
 
 import torch
-from ..common.cache import Cache
+from sdnext_rs.seedvr_cache import Cache
 from ..models.dit_v2.rope import RotaryEmbeddingBase
 
 

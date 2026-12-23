@@ -7,11 +7,13 @@ import contextlib
 from urllib.parse import urlparse
 import huggingface_hub as hf
 from installer import install
-from modules.logger import log, console
-from modules import shared, errors, files_cache
-from modules.json_helpers import writefile
+from sdnext_rs.logger import log, console
+from modules import shared
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+import sdnext_rs as files_cache # Rust port; modules/files_cache.py removed
+from sdnext_rs import writefile
 from modules.upscaler import Upscaler
-from modules import paths
+from sdnext_rs import paths # Rust port; modules/paths.py removed
 
 
 loggedin = None

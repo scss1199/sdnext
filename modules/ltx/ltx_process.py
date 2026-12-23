@@ -3,8 +3,13 @@ import time
 import torch
 from PIL import Image
 
-from modules import shared, errors, timer, memstats, progress, processing, sd_models, sd_samplers, extra_networks, call_queue
-from modules.logger import log
+from modules import shared, processing, sd_models, sd_samplers, extra_networks
+from sdnext_rs import progress # Rust port; modules/progress.py removed
+from sdnext_rs import call_queue # Rust port; modules/call_queue.py removed
+from sdnext_rs import memstats # Rust port; modules/memstats.py removed
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs import timer # Rust port; modules/timer.py removed
+from sdnext_rs.logger import log
 from modules.video_models.video_vae import set_vae_params
 from modules.video_models.video_save import save_video
 from modules.video_models.video_utils import check_av

@@ -16,7 +16,7 @@ import math
 import torch
 import torch.nn.functional as F
 from diffusers.models.attention_processor import Attention
-from . import ras_manager
+from sdnext_rs import ras_manager # Rust port; modules/ras/ras_manager.py removed
 
 
 class RASLuminaAttnProcessor2_0:

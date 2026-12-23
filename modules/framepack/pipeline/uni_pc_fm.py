@@ -4,7 +4,7 @@
 # Attribution-ShareAlike 4.0 International Licence
 
 
-from modules.logger import log
+from sdnext_rs.logger import log
 import torch
 import numpy as np
 from tqdm.auto import trange

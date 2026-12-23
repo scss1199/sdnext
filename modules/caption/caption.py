@@ -1,7 +1,7 @@
 import time
 from PIL import Image
 from modules import shared
-from modules.logger import log
+from sdnext_rs.logger import log
 
 
 def caption(image):

@@ -1,7 +1,8 @@
 import diffusers
 import gradio as gr
-from modules import scripts_manager, processing, shared, devices, sd_models
-from modules.logger import log
+from modules import processing, shared, devices, sd_models
+from sdnext_rs import scripts_manager # Rust port; modules/scripts_manager.py removed
+from sdnext_rs.logger import log
 
 
 class LEditsScript(scripts_manager.Script):

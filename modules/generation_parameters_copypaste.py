@@ -5,8 +5,8 @@ import os
 from PIL import Image
 import gradio as gr
 from modules import shared, gr_tempdir, script_callbacks, images
-from modules.logger import log
-from modules.infotext import parse, mapping # pylint: disable=unused-import
+from sdnext_rs.logger import log
+from sdnext_rs.infotext import parse, mapping # pylint: disable=unused-import
 
 
 type_of_gr_update = type(gr.update())
@@ -257,7 +257,7 @@ def create_override_settings_dict(text_pairs):
 def connect_paste(button, local_paste_fields, input_comp, override_settings_component, tabname):
 
     def paste_func(prompt):
-        from modules.paths import params_path
+        from sdnext_rs.paths import params_path
         if prompt is None or len(prompt.strip()) == 0:
             if os.path.exists(params_path):
                 with open(params_path, encoding="utf8") as file:

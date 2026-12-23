@@ -6,9 +6,12 @@ from copy import copy
 import numpy as np
 import gradio as gr
 from PIL import Image, ImageDraw
-from modules.logger import log
-from modules import shared, processing, devices, processing_class, ui_common, ui_components, ui_symbols, images, extra_networks, sd_models
-from modules.detailer import Detailer
+from sdnext_rs.logger import log
+from modules import shared, processing, devices, ui_common, images, extra_networks, sd_models
+from sdnext_rs import processing_class # Rust port; modules/processing_class.py removed
+from sdnext_rs import ui_components # Rust port; modules/ui_components.py removed
+from sdnext_rs import ui_symbols # Rust port; modules/ui_symbols.py removed
+from sdnext_rs.detailer import Detailer
 
 
 def detailer_opt(p, attr, opts_attr=None):

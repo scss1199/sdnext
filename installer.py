@@ -85,7 +85,7 @@ torch_info = Torch()
 
 
 try:
-    from modules.timer import init
+    from sdnext_rs.timer import init
     ts = init.ts
     elapsed = init.elapsed
 except Exception:
@@ -127,7 +127,7 @@ def env_flag(name: str, default: bool = False) -> bool:
 
 def print_profile(profiler: cProfile.Profile, msg: str):
     profiler.disable()
-    from modules.errors import profile
+    from sdnext_rs.errors import profile
     profile(profiler, msg)
 
 
@@ -1022,7 +1022,7 @@ def install_extensions(force=False):
         pr.enable()
     pkgs = [f"{d.metadata['Name']}=={d.version}" for d in importlib.metadata.distributions()]
     log.debug(f'Installed packages: {len(pkgs)}')
-    from modules.paths import extensions_builtin_dir, extensions_dir
+    from sdnext_rs.paths import extensions_builtin_dir, extensions_dir
     extensions_duplicates = []
     extensions_enabled = []
     extensions_disabled = [e.lower() for e in opts.get('disabled_extensions', [])]
@@ -1296,7 +1296,7 @@ def set_environment():
 
 def check_extensions():
     newest_all = os.path.getmtime('requirements.txt')
-    from modules.paths import extensions_builtin_dir, extensions_dir
+    from sdnext_rs.paths import extensions_builtin_dir, extensions_dir
     extension_folders = [extensions_builtin_dir] if args.safe else [extensions_builtin_dir, extensions_dir]
     disabled_extensions_all = opts.get('disable_all_extensions', 'none')
     if disabled_extensions_all != 'none':
@@ -1541,7 +1541,7 @@ def get_state():
         pass
     try:
         from concurrent.futures.thread import ThreadPoolExecutor
-        from modules.paths import extensions_builtin_dir, extensions_dir
+        from sdnext_rs.paths import extensions_builtin_dir, extensions_dir
         extension_folders = [extensions_builtin_dir] if args.safe else [extensions_builtin_dir, extensions_dir]
         ext_dirs = []
         for folder in extension_folders:
@@ -1640,8 +1640,8 @@ def extensions_preload(parser):
     if args.safe:
         log.info('Running in safe mode without user extensions')
     try:
-        from modules.script_loading import preload_extensions
-        from modules.paths import extensions_builtin_dir, extensions_dir
+        from sdnext_rs.script_loading import preload_extensions
+        from sdnext_rs.paths import extensions_builtin_dir, extensions_dir
         extension_folders = [extensions_builtin_dir] if args.safe else [extensions_builtin_dir, extensions_dir]
         preload_time = {}
         for ext_dir in extension_folders:
@@ -1753,6 +1753,6 @@ def ensure_base_requirements():
 # startup
 
 ensure_base_requirements()
-from modules.logger import setup_logging # must be loaded after ensure_base_requirements
-from modules.logger import log as log_instance
+from sdnext_rs.logger import setup_logging # must be loaded after ensure_base_requirements
+from sdnext_rs.logger import log as log_instance
 log = log_instance

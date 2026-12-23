@@ -3,8 +3,9 @@ import threading
 from collections import namedtuple
 import torch
 from PIL import Image
-from modules import shared, devices, processing, images, sd_samplers, timer
-from modules.logger import log
+from modules import shared, devices, processing, images, sd_samplers
+from sdnext_rs import timer # Rust port; modules/timer.py removed
+from sdnext_rs.logger import log
 from modules.vae import sd_vae_approx, sd_vae_taesd, sd_vae_stablecascade
 from modules.image import convert
 

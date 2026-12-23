@@ -30,7 +30,7 @@ from ....common.half_precision_fixes import safe_pad_operation, safe_interpolate
 from ....common.logger import get_logger
 from .causal_inflation_lib import InflatedCausalConv3d, causal_norm_wrapper, init_causal_conv3d, remove_head
 from .context_parallel_lib import causal_conv_gather_outputs, causal_conv_slice_inputs
-from .global_config import set_norm_limit
+from sdnext_rs.seedvr_global_config import set_norm_limit
 from .types import CausalAutoencoderOutput, CausalDecoderOutput, CausalEncoderOutput, MemoryState, _inflation_mode_t, _memory_device_t,  _receptive_field_t
 
 

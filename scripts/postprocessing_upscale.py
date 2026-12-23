@@ -1,10 +1,11 @@
 from PIL import Image
 import gradio as gr
-from modules import scripts_postprocessing, shared, modelloader
-from modules.ui_components import ToolButton
+from modules import shared, modelloader
+from sdnext_rs import scripts_postprocessing # Rust port; modules/scripts_postprocessing.py removed
+from sdnext_rs.ui_components import ToolButton
 from modules.ui_common import create_refresh_button
-import modules.ui_symbols as symbols
-from modules.logger import log
+from sdnext_rs import ui_symbols as symbols
+from sdnext_rs.logger import log
 
 
 class ScriptPostprocessingUpscale(scripts_postprocessing.ScriptPostprocessing):

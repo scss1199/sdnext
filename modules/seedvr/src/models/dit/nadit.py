@@ -17,7 +17,7 @@ from typing import Optional, Tuple, Union, Callable
 import torch
 from torch import nn
 
-from ...common.cache import Cache
+from sdnext_rs.seedvr_cache import Cache
 from ...common.distributed.ops import slice_inputs
 
 from . import na

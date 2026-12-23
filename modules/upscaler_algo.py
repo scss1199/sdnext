@@ -87,7 +87,7 @@ class UpscalerHQX(Upscaler):
 
     def do_upscale(self, img: Image, selected_model=None):
         import numpy as np
-        from modules.postprocess.hqx import hqx
+        from sdnext_rs.postprocess_hqx import hqx
         t0 = time.time()
         np_img = np.array(img).astype(np.uint32)
         upscaled = hqx(np_img, 2)

@@ -3,8 +3,10 @@ import sys
 import time
 from PIL import Image
 from installer import install
-from modules import shared, sd_models, timer, errors, devices
-from modules.logger import log
+from modules import shared, sd_models, devices
+from sdnext_rs import errors # Rust port; modules/errors.py removed
+from sdnext_rs import timer # Rust port; modules/timer.py removed
+from sdnext_rs.logger import log
 
 
 debug = log.trace if os.environ.get('SD_VIDEO_DEBUG', None) is not None else lambda *args, **kwargs: None

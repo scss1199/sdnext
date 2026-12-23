@@ -4,8 +4,9 @@ import threading
 import torch
 import numpy as np
 from PIL import Image
-from modules import modelloader, devices, shared, paths
-from modules.logger import log, console
+from modules import modelloader, devices, shared
+from sdnext_rs import paths # Rust port; modules/paths.py removed
+from sdnext_rs.logger import log, console
 
 re_special = re.compile(r'([\\()])')
 load_lock = threading.Lock()

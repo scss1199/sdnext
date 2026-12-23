@@ -1,7 +1,8 @@
 import transformers
 import diffusers
-from modules import shared, devices, sd_models, model_quant, sd_hijack_te, sd_hijack_vae
-from modules.logger import log
+from modules import shared, devices, sd_models, model_quant, sd_hijack_vae
+from sdnext_rs import sd_hijack_te # Rust port; modules/sd_hijack_te.py removed
+from sdnext_rs.logger import log
 
 
 def load_qwen(checkpoint_info, diffusers_load_config=None):

@@ -2,9 +2,10 @@ import os
 from urllib.parse import unquote
 import gradio as gr
 from PIL import Image
-from modules import ui_symbols, ui_common, images, video, modelstats
-from modules.logger import log
-from modules.ui_components import ToolButton
+from modules import ui_common, images, video, modelstats
+from sdnext_rs import ui_symbols # Rust port; modules/ui_symbols.py removed
+from sdnext_rs.logger import log
+from sdnext_rs.ui_components import ToolButton
 
 
 def read_media(fn):

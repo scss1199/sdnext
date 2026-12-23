@@ -1,8 +1,9 @@
 import os
 import torch
 from torch import nn
-from modules import devices, paths, shared
-from modules.logger import log
+from modules import devices, shared
+from sdnext_rs import paths # Rust port; modules/paths.py removed
+from sdnext_rs.logger import log
 
 
 sd_vae_approx_model = None
